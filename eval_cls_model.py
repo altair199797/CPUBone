@@ -12,15 +12,20 @@ from torchvision.transforms.functional import InterpolationMode
 from tqdm import tqdm
 import torch  
 
-from cpubone.apps.utils import AverageMeter
-from cpubone.apps import setup
-
-from cpubone.apps.utils import export_onnx
 # import multiprocessing
 from termcolor import colored
-from train_cls_model import mac_it
+
+
+def mac_it(model, imgsize, chans=3, ret_macs=False):
+    from ptflops import get_model_complexity_info
+    macs, params = get_model_complexity_info(model, (chans, imgsize, imgsize), as_strings=True,
+                                print_per_layer_stat=False, verbose=False)
+    printstring = '{:<30}  {:<8}'.format('Computational complexity: ', macs) +" | params: "+ str(params)+ " | imgsize: "+ str(imgsize)
+    print(printstring)
+    if ret_macs:
+        return macs
+    return printstring
 # from merge_conv_bn import fuse
-from other_models.repvit import *
 
 
 def accuracy(output: torch.Tensor, target: torch.Tensor, topk=(1,)) -> list[torch.Tensor]:
@@ -103,20 +108,20 @@ def benchmark_it(args, model, outfile="", bsize=200, iterations=100, cpu=False):
 def other_macit(args, model):
     from deepspeed.profiling.flops_profiler import get_model_profile
     from deepspeed.accelerator import get_accelerator
-    with get_accelerator().device(0):  
-        flops, macs, params = get_model_profile(model=model, # model
-                                    input_shape=(1, 3, args.image_size, args.image_size), # input shape to the model. If specified, the model takes a tensor with this shape as the only positional argument.
-                                    args=None, # list of positional arguments to the model.
-                                    kwargs=None, # dictionary of keyword arguments to the model.
-                                    print_profile=True, # prints the model graph with the measured profile attached to each module
-                                    detailed=True, # print the detailed profile
-                                    # iterations=1,
-                                    module_depth=-1, # depth into the nested modules, with -1 being the inner most modules
-                                    top_modules=1, # the number of top modules to print aggregated profile
-                                    warm_up=1, # the number of warm-ups before measuring the time of each module
-                                    as_string=False, # print raw numbers (e.g. 1000) or as human-readable strings (e.g. 1k)
-                                    output_file="b1_grouping.txt", # path to the output file. If None, the profiler prints to stdout.
-                                    ignore_modules=None) # the list of modules to ignore in the profiling
+    # with get_accelerator().device(0):  
+    flops, macs, params = get_model_profile(model=model, # model
+                                input_shape=(1, 3, args.image_size, args.image_size), # input shape to the model. If specified, the model takes a tensor with this shape as the only positional argument.
+                                args=None, # list of positional arguments to the model.
+                                kwargs=None, # dictionary of keyword arguments to the model.
+                                print_profile=True, # prints the model graph with the measured profile attached to each module
+                                detailed=True, # print the detailed profile
+                                # iterations=1,
+                                module_depth=-1, # depth into the nested modules, with -1 being the inner most modules
+                                top_modules=1, # the number of top modules to print aggregated profile
+                                warm_up=1, # the number of warm-ups before measuring the time of each module
+                                as_string=False, # print raw numbers (e.g. 1000) or as human-readable strings (e.g. 1k)
+                                output_file="b1_grouping.txt", # path to the output file. If None, the profiler prints to stdout.
+                                ignore_modules=None) # the list of modules to ignore in the profiling
 
     print(colored("Total Macs:","light_green"),"%f MMACS" % (macs/(1_000_000)))
         
@@ -143,7 +148,6 @@ def testrun_it_old(model, image_size, proc=-1, iterations=100, batch_size=300, c
         for i in range(5):
             out = model(inp)
         
-        # print("all:",batch_size, iterations, args.image_size)
         timings = []
         for i in range(1):
             inp = torch.randn(batch_size,3,image_size,image_size).to(device)
@@ -187,197 +191,21 @@ def testrun_it(proc, args, return_dict=None):
     # inp = torch.ones(args.batch_size, 3, args.image_size, args.image_size).to(device)
     
     # return_dict[proc] = inp.shape
-    if args.ds and not args.onnxrun and not args.tensorrtrun:
+    if args.ds:
         model = torch.jit.load(os.path.join("Wtotal_model",args.ds+".pt"))
-        modelname = args.ds 
+        modelname = args.ds
     else:
         model = get_model(args.model, args.other,image_size=args.image_size, args=args).to(device)
         modelname = args.model if len(args.other)<1 else args.other
-        
+
     if args.optit:
         model.eval()
-        model = torch.jit.script(model)#, example_inputs=[inp])    
+        model = torch.jit.script(model)#, example_inputs=[inp])
         model = torch.jit.optimize_for_inference(model)
-        
-    if args.tensorrt or args.tensorrtrun:
-        import torch_tensorrt
-        modelpath = os.path.join("Wtensorrt",modelname +".ts")
-        if args.tensorrtrun:
-            # model = torch.export.load(modelpath).module()
-            if args.ds:
-                modelpath = os.path.join("Wdsrt",args.ds+".ts")
-                
-            model = torch.jit.load(modelpath).cuda()
-        else:
-            if proc==0:
-                exinps = [torch_tensorrt.Input((1, 3, args.image_size, args.image_size), dtype=torch.float32)]
-                otherinps = [torch.randn((1, 3, args.image_size, args.image_size), dtype=torch.float32).cuda()]
-                model = torch_tensorrt.compile(model, inputs = otherinps,
-                enabled_precisions = {torch.float32}, )
-                
-                # torch_tensorrt.save(model, modelpath, output_format="torchscript", inputs=otherinps)
-                torch_tensorrt.save(model, modelpath, inputs=[torch.randn((1, 3, args.image_size, args.image_size), dtype=torch.float32).cuda()])
-            else:
-                return
-        # torch.jit.save(model,os.path.join("Wtensorrt",modelname +".ts"))
+
     if args.ds:
         args.image_size = 512
 
-    if args.onnx:
-        if proc == 0:
-            if not os.path.exists(os.path.join("Wonnxmodels",modelname+".onnx")):
-                torch.onnx.export(model, inp, os.path.join("Wonnxmodels",modelname+".onnx"), do_constant_folding=True,opset_version=args.opset, input_names=["input"], output_names=["output"], dynamic_axes={"input": {0: "batch_size"}, "output": {0: "batch_size"}})
-                print("ONNX MODEL CREATED SUCCESSFULLY!")
-            else:
-                print("ALREADY EXISTS!")
-            return
-        else:
-            return
-    
-    if args.onnxrun  and args.cpu:
-        import onnx 
-        onnx_model = onnx.load(os.path.join("Wonnxmodels",modelname+"_"+str(args.image_size)+".onnx"))
-        
-        if False:
-            if False: # static quantization!
-                from onnxruntime.quantization import QuantFormat, QuantType, quantize_static
-                quantize_static(os.path.join("Wonnxmodels",modelname+".onnx"), os.path.join("Wonnxmodels",modelname+"_quant.onnx"), None, quant_format=QuantFormat.QDQ, per_channel=False, weight_type=QuantType.QInt8)
-                onnx_model = onnx.load(os.path.join("Wonnxmodels",modelname+"_quant.onnx"))
-            else: # dynamic quantization
-                if os.path.exists(os.path.join("Wonnxmodels",modelname+"_quant.onnx")):
-                    onnx.load(os.path.join("Wonnxmodels",modelname+"_quant.onnx"))
-                else:
-                    os.system("python -m onnxruntime.quantization.preprocess --input "+ os.path.join("Wonnxmodels",modelname+".onnx") +" --output " + os.path.join("Wonnxmodels",modelname+"_quant.onnx"))
-                    from onnxruntime.quantization import quantize_dynamic, QuantType
-                    onnx_model = onnx.load(os.path.join("Wonnxmodels",modelname+"_quant.onnx")) 
-                    onnx_model = quantize_dynamic(onnx_model, os.path.join("Wonnxmodels",modelname+"_quant.onnx"))
-                    onnx_model =  onnx.load(os.path.join("Wonnxmodels",modelname+"_quant.onnx"))
-        
-        onnx.checker.check_model(onnx_model)
-        import onnxruntime as ort
-        if args.ds: # os.path.join("Wdsonnx",args.ds+".onnx")
-            ort_session = ort.InferenceSession(os.path.join("Wdsonnx",args.ds+".onnx"))
-        else:
-            ort_session = ort.InferenceSession(os.path.join("Wonnxmodels",modelname+"_"+str(args.image_size)+".onnx"))
-        inp =  np.random.randn(args.batch_size, 3, args.image_size, args.image_size).astype(np.float32)
-
-        for i in range(10):
-            outputs = ort_session.run(None,{"input": inp},)
-        
-        timings = []
-        for i in range(args.iterations):
-            start_time = time.time()
-            outputs = ort_session.run(None,{"input": inp},)
-            timings.append(1000*(time.time()-start_time)/inp.shape[0])
-            # print(outputs)
-            # print(len(outputs))
-            # for l in outputs:
-                # print(l.shape)
-            # assert False
-        timings = np.array(timings)
-        med = np.median(timings)
-        mean = np.mean(timings)
-        return_dict[proc] = {"median": med, "mean": mean}
-        return
-    elif args.onnxrun :
-        import onnx 
-        import onnxruntime, psutil
-        sess_options = onnxruntime.SessionOptions()
-        sess_options.execution_mode = onnxruntime.ExecutionMode.ORT_SEQUENTIAL
-        sess_options.graph_optimization_level = onnxruntime.GraphOptimizationLevel.ORT_ENABLE_ALL
-
-
-        # maybe remove
-        sess_options.intra_op_num_threads=psutil.cpu_count(logical=True)
-        inp =  np.random.randn(args.batch_size, 3, args.image_size, args.image_size).astype(np.float32)
-        if args.ds:
-            size_fac = 2 if "shvit" in args.ds or "fat" in args.ds else 1
-            out0 = np.random.randn(args.batch_size, 720,64//size_fac, 64//size_fac).astype(np.float32) 
-            out1 = np.random.randn(args.batch_size, 720,32//size_fac, 32//size_fac).astype(np.float32)
-            out2 = np.random.randn(args.batch_size, 720,16//size_fac, 16//size_fac).astype(np.float32)
-            out3 = np.random.randn(args.batch_size, 720,8//size_fac, 8//size_fac).astype(np.float32)
-            out4 = np.random.randn(args.batch_size, 720,4//size_fac, 4//size_fac).astype(np.float32)
-            out5 = np.random.randn(args.batch_size, 36,64//size_fac, 64//size_fac).astype(np.float32)
-            out6 = np.random.randn(args.batch_size, 36,32//size_fac, 32//size_fac).astype(np.float32)
-            out7 = np.random.randn(args.batch_size, 36,16//size_fac, 16//size_fac).astype(np.float32)
-            out8 = np.random.randn(args.batch_size, 36,8//size_fac, 8//size_fac).astype(np.float32)
-            out9 = np.random.randn(args.batch_size, 36, 4//size_fac, 4//size_fac).astype(np.float32)
-            if "fat" in args.ds:
-                size_fac = 1
-                out2 = np.random.randn(args.batch_size, 720,16//size_fac, 16//size_fac).astype(np.float32)
-                out3 = np.random.randn(args.batch_size, 720,8//size_fac, 8//size_fac).astype(np.float32)
-                out4 = np.random.randn(args.batch_size, 720,4//size_fac, 4//size_fac).astype(np.float32)
-                out7 = np.random.randn(args.batch_size, 36,16//size_fac, 16//size_fac).astype(np.float32)
-                out8 = np.random.randn(args.batch_size, 36,8//size_fac, 8//size_fac).astype(np.float32)
-                out9 = np.random.randn(args.batch_size, 36, 4//size_fac, 4//size_fac).astype(np.float32)
-                
-            
-        else:
-            out = np.random.randn(args.batch_size, 1000).astype(np.float32)
-
-
-        # retinanet output: torch.Size([1, 720, 64, 64]) torch.Size([1, 720, 32, 32]) torch.Size([1, 36, 64, 64]) torch.Size([1,36,32,32])
-        if args.ds:
-            session = onnxruntime.InferenceSession(os.path.join("Wdsonnx",args.ds+".onnx"), sess_options, providers=[("CUDAExecutionProvider", {"enable_cuda_graph": True})], verbose=True)
-        else:
-            session = onnxruntime.InferenceSession(os.path.join("Wonnxmodels",modelname+"_"+str(args.image_size)+".onnx"), sess_options, providers=[("CUDAExecutionProvider", {"enable_cuda_graph": True})], verbose=True)
-        # options = session.get_provider_options()
-        # cuda_options = options[("CUDAExecutionProvider", {"enable_cuda_graph": True})]
-        # cuda_options['cudnn_conv_use_max_workspace'] = '1'
-        # session.set_providers([("CUDAExecutionProvider", {"enable_cuda_graph": True})], [cuda_options])
-        ro = onnxruntime.RunOptions()
-        ro.add_run_config_entry("gpu_graph_id", "1")
-        io_binding = session.io_binding()
-
-        x_ortvalue = onnxruntime.OrtValue.ortvalue_from_numpy(inp, 'cuda', 0)
-        if args.ds:
-            total_outs = []
-            for i in range(10):
-                total_outs.append(onnxruntime.OrtValue.ortvalue_from_numpy(eval("out"+str(i)), 'cuda', 0))
-                io_binding.bind_ortvalue_output('output'+str(i), total_outs[-1])
-        else:
-            y_ortvalue = onnxruntime.OrtValue.ortvalue_from_numpy(out, 'cuda', 0)
-            io_binding.bind_ortvalue_output('output', y_ortvalue)
-        
-        io_binding.bind_ortvalue_input('input', x_ortvalue)
-        # io_binding.bind_cpu_input("input", inp)
-        # io_binding.bind_output("output", device)
-
-
-        for i in range(10):
-            if False:
-                out = session.run(None,{"input":inp})
-            else:
-                session.run_with_iobinding(io_binding, ro)
-                # out = y_ortvalue.numpy()
-
-
-        timings = []
-        for i in range(args.iterations):
-            if False:
-                start_time = time.time()
-                out = session.run(None,{"input":inp})
-                timings.append(1000*(time.time()-start_time))
-            else:
-                start_time = time.time()
-                session.run_with_iobinding(io_binding, ro)
-                timings.append(1000*(time.time()-start_time)/args.batch_size)
-                if args.ds:  
-                    ort_outs = total_outs[0].numpy()
-                    # print(ort_outs)
-                else:
-                    ort_outs = y_ortvalue.numpy()
-        timings = np.array(timings)
-        med = np.median(timings)
-        mean = np.mean(timings)
-        return_dict[proc] = {"median": med, "mean": mean}
-        
-        return
-    # ort_session = onnxruntime.InferenceSession(os.path.join("Wonnxmodels",args.model), providers=["CUDAExecutionProvider"])
-    # # ort_inputs =  {ort_session.get_inputs()[0].name: inp.detach().cpu().numpy()}
-    # # ort_outs = ort_session.run(None,ort_inputs)
-    
-    
     ############################################
     model.eval()
     model.to(device)
@@ -427,11 +255,8 @@ def testrun_it(proc, args, return_dict=None):
 
 
 def get_model(modelname, other="", weight_url="", image_size=224, less_layers=0, args=None):
-    config = setup.setup_exp_config("configs/cls/imagenet/"+modelname+".yaml", recursive=True, opt_args=None)
-    
     if len(other) > 0:
         from other_models.shvit_temp import shvit_s1, shvit_s2, shvit_s3, shvit_s4
-        from timm.models import create_model
         from other_models.efficientModulation import efficientmod
         from other_models.mobilevig import get_mobile_vig
         
@@ -440,8 +265,6 @@ def get_model(modelname, other="", weight_url="", image_size=224, less_layers=0,
             # model = AutoModelForImageClassification.from_pretrained("nvidia/MambaVision-"+other.replace("mambavision","")+"-1K", trust_remote_code=True)
             from other_models.mambavision import get_model
             model = get_model(other.replace("mambavision",""))
-        elif "fastvit" in other:
-            model = create_model(other)
         elif "efficientmod" in other:
             model = efficientmod(other.replace("efficientmod","")) 
         elif "mobilevig" in other:
@@ -486,12 +309,14 @@ def get_model(modelname, other="", weight_url="", image_size=224, less_layers=0,
             from torchvision.models import resnet50, resnet18, resnet101
             model = eval(other+ "()")
         else:
-            model = eval(other+"()")
+            import importlib
+            repvit = importlib.import_module("other_models.repvit")
+            model = getattr(repvit, other)()
         # model = other
         # print(model)
     else:
         from cpubone_model import get_cpubone
-        model = get_cpubone(config_path="configs/cls/imagenet/"+modelname+".yaml", checkpoint_path=".exp/cls/imagenet/"+modelname+"/checkpoint/evalmodel.pt", pretrained=not args.testrun)
+        model = get_cpubone(config_path="configs/cls/imagenet/"+modelname+".yaml", checkpoint_path=".exp/cls/imagenet/"+modelname+"/checkpoint/checkpoint.pt", pretrained=not args.testrun)
         
     return model 
 
@@ -533,71 +358,20 @@ def run_total(model, device, args, proc_num=0, return_dict=None):
     return passed_time
 
 
-def convert_to_coreml(model, modelname, args):
-    import coremltools as ct
-    
-    traceit = True 
-    model.eval()
-    
-    example_inputs = (torch.rand(1, args.chaninp, args.image_size, args.image_size),)
-    exported_program = torch.export.export(model, example_inputs, strict=False)
-    
-    traced_model = torch.jit.trace(model, example_inputs)
-    
-    if False:
-        image_input = ct.ImageType(
-            name="x",
-            shape=example_inputs[0].shape,
-            scale=1,
-            bias=0,
-        )
-        
-        print("input shape:", example_inputs[0].shape)
-        ## COREML
-        # CPU_ONLY, CPU_AND_GPU, CPU_AND_NE, ALL
-        if traceit:
-            model_conv = ct.convert(traced_model, inputs=[image_input], compute_units=ct.ComputeUnit.ALL)
-        else:
-            model_conv = ct.convert(exported_program, inputs=[image_input], compute_units=ct.ComputeUnit.ALL)
-    else:
-        image_input = ct.Shape(shape=(example_inputs[0].shape[0], example_inputs[0].shape[1], example_inputs[0].shape[2], example_inputs[0].shape[3]))
-        image_input = ct.TensorType(shape=image_input, name="input")
-        
-        print("input shape:", example_inputs[0].shape)
-        ## COREML
-        # CPU_ONLY, CPU_AND_GPU, CPU_AND_NE, ALL
-        if traceit:
-            print("IT goes here and does","cpu" if args.coremlcpu else "all")
-            model_conv = ct.convert(traced_model, inputs=[image_input], compute_units=ct.ComputeUnit.CPU_ONLY if args.coremlcpu else ct.ComputeUnit.ALL)
-        else:
-            model_conv = ct.convert(exported_program, inputs=[image_input], compute_units=ct.ComputeUnit.ALL)
-    
-    
-    
-    if not os.path.exists("Wcoreml_models"):
-        os.makedirs("Wcoreml_models")
-    # predict_with_coreml(model_conv, args)
-    model_conv.save("Wcoreml_models/"+modelname+"_"+str(args.image_size)+".mlpackage")
-    sys.exit()
-
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("savedir", metavar="FILE", help="config file")
+    parser.add_argument("savedir", metavar="FILE", nargs="?", default=None, help="config file (alternative to --model)")
     parser.add_argument("--image_size", type=int, default=224)
     parser.add_argument("--testrun", action="store_true", default=False)
     parser.add_argument("--latency", action="store_true", default=False)
     parser.add_argument("--optit", action="store_true", default=False)
     parser.add_argument("--ds", type=str, default="")
-    parser.add_argument("--onnx", action="store_true", default=False)
-    parser.add_argument("--onnxrun", action="store_true", default=False)
-    parser.add_argument("--tensorrt", action="store_true", default=False)
-    parser.add_argument("--tensorrtrun", action="store_true", default=False)
     parser.add_argument("--jobs", type=int, default=1)
-    parser.add_argument("--iterations", type=int, default=-1)
+    parser.add_argument("--iterations", type=int, default=1000)
     parser.add_argument("--other", type=str, default="")
     parser.add_argument("--gpu", type=int, default=-1)
     parser.add_argument("--batch_size", help="batch size per gpu", type=int, default=200)
-    parser.add_argument("--path", type=str, default="/media/TBData4/data/imagenetsmall/imagenet-object-localization-challenge/ILSVRC/Data/CLS-LOC/val")
+    parser.add_argument("--path", type=str, default="")
     parser.add_argument("-j", "--workers", help="number of workers", type=int, default=10)
     parser.add_argument("--crop_ratio", type=float, default=0.95)
     parser.add_argument("--model", type=str)
@@ -612,9 +386,6 @@ def main():
     parser.add_argument("--total_exec", action="store_true", default=False)
     parser.add_argument("--multexec", type=int, default=1)
     parser.add_argument("--facbs", type=int, default=1)
-    parser.add_argument("--opset", type=int, default=16)
-    parser.add_argument("--coreml", action="store_true", default=False)
-    parser.add_argument("--coremlcpu", action="store_true", default=False)
     parser.add_argument("--chaninp", type=int, default=3)
     parser.add_argument("--torch_conversion", action="store_true", default=False)
     
@@ -626,16 +397,18 @@ def main():
     #     args.gpu = ",".join(str(_) for _ in device_list)
     # else:
     #     device_list = [int(_) for _ in args.gpu.split(",")]
-    os.environ["CUDA_VISIBLE_DEVICES"] = str(args.gpu)
+    if args.gpu >= 0:
+        os.environ["CUDA_VISIBLE_DEVICES"] = str(args.gpu)
 
     args.batch_size = args.batch_size #* max(len(device_list), 1)
 
+    if args.savedir is None:
+        if args.model is None:
+            parser.error("provide a model name via positional argument or --model")
+        args.savedir = args.model
     args.model = args.savedir
     args.savedir = ".exp/cls/imagenet/" + args.savedir
-    if os.path.exists(args.savedir+"/checkpoint/evalmodel.pt"):
-        args.weight_url = args.savedir+"/checkpoint/evalmodel.pt"#model_best.pt" # b1-r224.pt"#
-    else:
-        args.weight_url = args.savedir+"/checkpoint/model_best.pt"
+    args.weight_url = args.savedir+"/checkpoint/checkpoint.pt"
     
     # args.weight_url = args.savedir+"/checkpoint/model_best.pt" # TODO REMOVE
     
@@ -668,23 +441,15 @@ def main():
 
     model = get_model(args.model, args.other, args.weight_url, args.image_size, args=args)
 
-    ## run once
-    model(torch.randn(1,3,args.image_size, args.image_size))
-    
-    if args.coreml:
-        modelname = args.model if len(args.other)<1 else args.other
-        convert_to_coreml(model, modelname, args)
-        return
-    
-    # print(model)
     device = "cpu" if args.cpu else "cuda:0"
     model.eval()
+    model(torch.randn(1,3,args.image_size, args.image_size))
     if args.fusebn:
         model = fuse(model)
-    with open("temp_data/modelprint.txt", "w") as write_file:
-        write_file.write(str(model))
-    with open("modelprint.txt", "w") as write_file:
-        write_file.write(str(model))
+    # with open("temp_data/modelprint.txt", "w") as write_file:
+    #     write_file.write(str(model))
+    # with open("modelprint.txt", "w") as write_file:
+    #     write_file.write(str(model))
     
 
     if not args.nomac:
@@ -753,25 +518,6 @@ def main():
         passed_time = run_total(model, device, args)
         print("Time needed:", passed_time, "bs:", args.batch_size )
         return
-    if args.onnxrun:
-        modelname = args.model if len(args.other)<1 else args.other
-        # model.to(device)
-        inp = torch.randn((args.batch_size, 3, args.image_size, args.image_size)).float()#.to(device).float()
-        # if not os.path.exists( os.path.join("Wonnxmodels",modelname+"_"+str(args.image_size)+".onnx")):
-        os.makedirs("Wonnxmodels",exist_ok=True)
-        temppath = os.path.join("Wonnxmodels",modelname+"_"+str(args.image_size)+".onnx")
-        torch.onnx.export(model, inp, temppath, do_constant_folding=True,opset_version=args.opset, input_names=["input"], output_names=["output"], dynamic_axes={"input": {0: "batch_size"}, "output": {0: "batch_size"}})
-        
-        if False:
-            import onnx
-            from onnxsim import simplify as simplify_func
-            
-            onnx_model = onnx.load_model(temppath)
-            onnx_model, success = simplify_func(onnx_model)
-            assert success
-            onnx.save(onnx_model,temppath)
-            print("simplify worked!")
-        
     if args.latency: # model, args, iterations=100, batch_size=300, cpu=False
 
         if args.jobs > 1:
@@ -817,65 +563,49 @@ def main():
         reset_bn(model,data_loader)
 
     
-    if False:
-        dummy_input = torch.rand((10, 3, args.image_size,args.image_size))
-        export_onnx(model, args.savedir+"/model.onnx", dummy_input, simplify=True, opset=11)
     model = torch.nn.DataParallel(model).cuda()
     model.eval()
-    dummy_input = torch.rand((10, 3, args.image_size,args.image_size))
-    dumout = model(dummy_input)
 
 
     # Timing
     total_time_list = []
     starter, ender = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
 
-    top1 = AverageMeter(is_distributed=False)
-    top5 = AverageMeter(is_distributed=False)
+    top1_sum = top5_sum = n = 0
     with torch.inference_mode():
-        with tqdm(total=len(data_loader), desc="Eval "+ colored(args.model,"light_green")+" on ImageNet") as t: # light_grey
+        with tqdm(total=len(data_loader), desc="Eval "+ colored(args.model,"light_green")+" on ImageNet") as t:
             for images, labels in data_loader:
                 images, labels = images.cuda(), labels.cuda()
 
                 starter.record()
-
-                # compute output
                 output = model(images)
-
                 bsize = images.shape[0]
                 ender.record()
                 torch.cuda.synchronize()
                 total_time_list.append(starter.elapsed_time(ender)/images.shape[0])
 
-                # measure accuracy and record loss
                 acc1, acc5 = accuracy(output, labels, topk=(1, 5))
-
-                top1.update(acc1[0].item(), images.size(0))
-                top5.update(acc5[0].item(), images.size(0))
+                top1_sum += acc1[0].item() * bsize
+                top5_sum += acc5[0].item() * bsize
+                n += bsize
                 t.set_postfix(
                     {
-                        "top1": top1.avg,
+                        "top1": f"{top1_sum/n:.2f}",
                         "medtim:": np.median(np.array(total_time_list)),
-                        "top5": top5.avg,
+                        "top5": f"{top5_sum/n:.2f}",
                         "resolution": images.shape[-1],
                     }
                 )
                 t.update(1)
     print("len total timelist:",len(total_time_list),"bsize:",bsize)
     print("median time needed:",np.median(np.array(total_time_list))," mean:",np.mean(np.array(total_time_list)))
-    print(f"Top1 Acc={top1.avg:.3f}, Top5 Acc={top5.avg:.3f}")
+    print(f"Top1 Acc={top1_sum/n:.3f}, Top5 Acc={top5_sum/n:.3f}")
 
 
 if __name__ == "__main__":
     main()
 
-# python eval_cls_model.py b1_testing7_other --gpu 4 --batch_size 1 --image_size 224  --testrun --iterations 4000  --latency --onnxrun 
-
-
 #  python eval_cls_model.py b1_testing10 --gpu 0  --batch_size 20 --image_size 224 --testrun --other custom1 --cpu
-
-#### ONNX Conversion
-#  python eval_cls_model.py b1_grouping --gpu 6 --batch_size 1 --image_size 224  --testrun --iterations 4  --latency --onnxrun --cpu
 
 """
 

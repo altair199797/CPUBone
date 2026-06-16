@@ -6,7 +6,7 @@ Official repository for CPUBone, a family of vision backbones optimized for CPU-
 
 Authors:  [Moritz Nottebaum](https://scholar.google.de/citations?user=y7paI7EAAAAJ&hl=de), [Matteo Dunnhofer](https://scholar.google.de/citations?user=GIhkF8UAAAAJ&hl=de&oi=ao) and [Christian Micheloni](https://scholar.google.de/citations?user=Gbnq0F8AAAAJ&hl=de&oi=ao)
 
-**Model checkpoints are available now!!** [here](https://www.dropbox.com/scl/fo/42fb1n952cgrlrb0xokio/ANrEBwPz3R_9KIPhxH_PLzQ?rlkey=r3g2oa6sklx4n7kwh8jiomtqr&st=d6aojlxv&dl=0).
+**Model checkpoints are available now!!** [here](https://www.dropbox.com/scl/fo/42fb1n952cgrlrb0xokio/ANrEBwPz3R_9KIPhxH_PLzQ?rlkey=r3g2oa6sklx4n7kwh8jiomtqr&st=d6aojlxv&dl=0) (see Quick Start for more info). 
 
 ---
 
@@ -88,7 +88,7 @@ print(out.shape)
 
 Available convenience functions: `get_cpubone_b0`, `get_cpubone_b1`, `get_cpubone_b15`, `get_cpubone_b2`, `get_cpubone_b3`.
 
-Pretrained weights are expected at `.exp/cls/imagenet/cpubone_<name>/checkpoint/evalmodel.pt`. You can simply download  [checkpoint folder](https://www.dropbox.com/scl/fo/42fb1n952cgrlrb0xokio/ANrEBwPz3R_9KIPhxH_PLzQ?rlkey=r3g2oa6sklx4n7kwh8jiomtqr&st=d6aojlxv&dl=0) and put it into this project directory. It contains all the models and ablations.
+Pretrained weights are expected at `.exp/cls/imagenet/cpubone_<name>/checkpoint/evalmodel.pt`. You can simply download  [checkpoint folder](https://www.dropbox.com/scl/fo/42fb1n952cgrlrb0xokio/ANrEBwPz3R_9KIPhxH_PLzQ?rlkey=r3g2oa6sklx4n7kwh8jiomtqr&st=d6aojlxv&dl=0) and put it into this project directory (might be neccessary to append a period (".") at the beginning to the folder after download). It contains all the models and ablations.
 Both the config path and checkpoint path can be passed explicitly:
 
 ```python
@@ -119,11 +119,13 @@ Checkpoints can be downloaded from [here](https://www.dropbox.com/scl/fo/42fb1n9
 ## Evaluation
 
 ```bash
-python eval_cls_model.py --model cpubone_b1
+python eval_cls_model.py --model cpubone_b1 --path /path/to/imagenet/val
 ```
 
+`--path` must point to the ImageNet validation directory (the folder containing the class subfolders).
+
 Additional flags:
-- `--testrun` — skip weight loading, useful for architecture checks
+- `--testrun` — skip weight loading and dataset, useful for architecture checks
 - `--latency` — measure CPU/GPU latency with TorchScript
 - `--bench` — full throughput benchmark
 

@@ -36,3 +36,4 @@ my_venv/
 *.tscript
 .exp/
 check_checkpoints.py
+temptest.py

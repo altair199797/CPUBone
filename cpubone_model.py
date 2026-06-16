@@ -896,6 +896,15 @@ def get_model_by_name(name, pretrained=True):
 
 
 
+def get_cpubone_nano(pretrained=True):
+    return get_model_by_name("nano", pretrained=pretrained)
+
+def get_cpubone_t0(pretrained=True):
+    return get_model_by_name("t0", pretrained=pretrained)
+
+def get_cpubone_s0(pretrained=True):
+    return get_model_by_name("s0", pretrained=pretrained)
+
 def get_cpubone_b0(pretrained=True):
     return get_model_by_name("b0", pretrained=pretrained)
 
@@ -904,9 +913,12 @@ def get_cpubone_b1(pretrained=True):
 
 def get_cpubone_b15(pretrained=True):
     return get_model_by_name("b15", pretrained=pretrained)
-    
+
 def get_cpubone_b2(pretrained=True):
     return get_model_by_name("b2", pretrained=pretrained)
+
+def get_cpubone_b25(pretrained=True):
+    return get_model_by_name("b25", pretrained=pretrained)
 
 def get_cpubone_b3(pretrained=True):
     return get_model_by_name("b3", pretrained=pretrained)
