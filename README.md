@@ -16,6 +16,8 @@ CPUs, unlike GPUs and other high-parallelization platforms, require models that 
 
 CPUBone also transfers its efficiency to downstream tasks (object detection, semantic segmentation).
 
+> If you are looking for a more general-purpose backbone (not CPU-specific), our [LowFormer](https://github.com/altair199797/LowFormer/tree/main) may be more suitable.
+
 Latency benchmarks are run on exported models: desktop and embedded CPU numbers (RPi 5, Xeon) use ONNX Runtime, while mobile numbers (Pixel 7 Pro) use TFLite.
 
 The full model definition is self-contained in [`cpubone_model.py`](cpubone_model.py) and requires only PyTorch.

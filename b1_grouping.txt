@@ -8,68 +8,68 @@ number of floating-point operations (flops), floating-point operations per secon
 fwd latency (forward propagation latency), bwd latency (backward propagation latency),
 step (weights update latency), iter latency (sum of fwd, bwd and step latency)
 
-params per GPU:                                                         10.36 M 
+params per GPU:                                                         7.54 M  
 params of model = params per GPU * mp_size:                             0       
-fwd MACs per GPU:                                                       519.71 MMACs
-fwd flops per GPU:                                                      1.05 G  
-fwd flops of model = fwd flops per GPU * mp_size:                       1.05 G  
-fwd latency:                                                            51.79 ms
-fwd FLOPS per GPU = fwd flops per GPU / fwd latency:                    20.19 GFLOPS
+fwd MACs per GPU:                                                       264.81 MMACs
+fwd flops per GPU:                                                      533.35 M
+fwd flops of model = fwd flops per GPU * mp_size:                       533.35 M
+fwd latency:                                                            35.3 ms 
+fwd FLOPS per GPU = fwd flops per GPU / fwd latency:                    15.11 GFLOPS
 
 ----------------------------- Aggregated Profile per GPU -----------------------------
 Top 1 modules in terms of params, MACs or fwd latency at different model depths:
 depth 0:
-    params      - {'CPUBoneCls': '10.36 M'}
-    MACs        - {'CPUBoneCls': '519.71 MMACs'}
-    fwd latency - {'CPUBoneCls': '51.79 ms'}
+    params      - {'CPUBoneCls': '7.54 M'}
+    MACs        - {'CPUBoneCls': '264.81 MMACs'}
+    fwd latency - {'CPUBoneCls': '35.3 ms'}
 depth 1:
-    params      - {'CPUBoneBackbone': '5.9 M'}
-    MACs        - {'CPUBoneBackbone': '496.38 MMACs'}
-    fwd latency - {'CPUBoneBackbone': '49.06 ms'}
+    params      - {'ClsHead': '4.36 M'}
+    MACs        - {'CPUBoneBackbone': '246.3 MMACs'}
+    fwd latency - {'CPUBoneBackbone': '32.74 ms'}
 depth 2:
-    params      - {'ModuleList': '10.36 M'}
-    MACs        - {'ModuleList': '514.29 MMACs'}
-    fwd latency - {'ModuleList': '48.84 ms'}
+    params      - {'ModuleList': '7.54 M'}
+    MACs        - {'ModuleList': '260.75 MMACs'}
+    fwd latency - {'ModuleList': '33.1 ms'}
 depth 3:
-    params      - {'OpSequential': '5.9 M'}
-    MACs        - {'OpSequential': '490.97 MMACs'}
-    fwd latency - {'OpSequential': '46.4 ms'}
+    params      - {'LinearLayer': '4.06 M'}
+    MACs        - {'OpSequential': '242.24 MMACs'}
+    fwd latency - {'OpSequential': '30.84 ms'}
 depth 4:
-    params      - {'ModuleList': '5.9 M'}
-    MACs        - {'ModuleList': '490.97 MMACs'}
-    fwd latency - {'ModuleList': '46.1 ms'}
+    params      - {'Linear': '4.06 M'}
+    MACs        - {'ModuleList': '242.24 MMACs'}
+    fwd latency - {'ModuleList': '30.53 ms'}
 depth 5:
-    params      - {'CPUBoneBlock': '5.33 M'}
-    MACs        - {'CPUBoneBlock': '407.47 MMACs'}
-    fwd latency - {'CPUBoneBlock': '37.83 ms'}
+    params      - {'CPUBoneBlock': '2.86 M'}
+    MACs        - {'CPUBoneBlock': '195.27 MMACs'}
+    fwd latency - {'CPUBoneBlock': '23.63 ms'}
 depth 6:
-    params      - {'Sequential': '5.33 M'}
-    MACs        - {'Sequential': '407.47 MMACs'}
-    fwd latency - {'Sequential': '37.54 ms'}
+    params      - {'Sequential': '2.86 M'}
+    MACs        - {'Sequential': '195.27 MMACs'}
+    fwd latency - {'Sequential': '23.41 ms'}
 depth 7:
-    params      - {'Sequential': '3.14 M'}
-    MACs        - {'Sequential': '213.99 MMACs'}
-    fwd latency - {'Sequential': '22.32 ms'}
+    params      - {'ResidualBlock': '1.56 M'}
+    MACs        - {'ResidualBlock': '108.38 MMACs'}
+    fwd latency - {'Sequential': '14.16 ms'}
 depth 8:
-    params      - {'ResidualBlock': '3.14 M'}
-    MACs        - {'ResidualBlock': '213.99 MMACs'}
-    fwd latency - {'ResidualBlock': '21.91 ms'}
+    params      - {'FusedMBConv': '1.56 M'}
+    MACs        - {'FusedMBConv': '108.38 MMACs'}
+    fwd latency - {'ResidualBlock': '13.84 ms'}
 depth 9:
-    params      - {'Sequential': '3.14 M'}
-    MACs        - {'Sequential': '213.99 MMACs'}
-    fwd latency - {'Sequential': '20.4 ms'}
+    params      - {'ConvLayer': '1.56 M'}
+    MACs        - {'ConvLayer': '108.38 MMACs'}
+    fwd latency - {'Sequential': '12.74 ms'}
 depth 10:
-    params      - {'Conv2d': '4.27 M'}
-    MACs        - {'Conv2d': '295.44 MMACs'}
-    fwd latency - {'Conv2d': '13.95 ms'}
+    params      - {'Conv2d': '1.55 M'}
+    MACs        - {'Conv2d': '108.38 MMACs'}
+    fwd latency - {'ConvAttention': '6.64 ms'}
 depth 11:
-    params      - {'Sequential': '624 K'}
-    MACs        - {'Conv2d': '77.87 MMACs'}
-    fwd latency - {'Conv2d': '3.28 ms'}
+    params      - {'Conv2d': '1.04 M'}
+    MACs        - {'Conv2d': '72.25 MMACs'}
+    fwd latency - {'Conv2d': '3.37 ms'}
 depth 12:
-    params      - {'Conv2d': '625.54 K'}
-    MACs        - {'Conv2d': '30.58 MMACs'}
-    fwd latency - {'Conv2d': '2.47 ms'}
+    params      - {'Conv2d': '259.58 K'}
+    MACs        - {'Conv2d': '12.68 MMACs'}
+    fwd latency - {'Conv2d': '1.61 ms'}
 
 ------------------------------ Detailed Profile per GPU ------------------------------
 Each module profile is listed after its name in the following order: 
@@ -80,626 +80,466 @@ Note: 1. A module can have torch.nn.module or torch.nn.functional to compute log
 3. The fwd latency listed in the top module's profile is directly captured at the module forward function in PyTorch, thus it's less than the fwd latency shown above which is captured in DeepSpeed.
 
 CPUBoneCls(
-  10.36 M = 100% Params, 519.71 MMACs = 100% MACs, 51.79 ms = 100% latency, 20.19 GFLOPS
+  7.54 M = 100% Params, 264.81 MMACs = 100% MACs, 35.3 ms = 100% latency, 15.11 GFLOPS
   (backbone): CPUBoneBackbone(
-    5.9 M = 56.96% Params, 496.38 MMACs = 95.51% MACs, 49.06 ms = 94.74% latency, 20.35 GFLOPS
+    3.18 M = 42.19% Params, 246.3 MMACs = 93.01% MACs, 32.74 ms = 92.75% latency, 15.15 GFLOPS
     (input_stem): OpSequential(
-      464 = 0% Params, 5.42 MMACs = 1.04% MACs, 2.51 ms = 4.85% latency, 4.47 GFLOPS
+      348 = 0% Params, 4.06 MMACs = 1.53% MACs, 1.73 ms = 4.9% latency, 4.88 GFLOPS
       (op_list): ModuleList(
         (0): ConvLayer(
-          464 = 0% Params, 5.42 MMACs = 1.04% MACs, 2.45 ms = 4.72% latency, 4.6 GFLOPS
-          (conv): Conv2d(432 = 0% Params, 5.42 MMACs = 1.04% MACs, 1.34 ms = 2.58% latency, 8.1 GFLOPS, 3, 16, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
-          (norm): BatchNorm2d(32 = 0% Params, 0 MACs = 0% MACs, 537.87 us = 1.04% latency, 746.29 MFLOPS, 16, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-          (act): Hardswish(0 = 0% Params, 0 MACs = 0% MACs, 452.76 us = 0.87% latency, 0 FLOPS)
+          348 = 0% Params, 4.06 MMACs = 1.53% MACs, 1.67 ms = 4.74% latency, 5.04 GFLOPS
+          (conv): Conv2d(324 = 0% Params, 4.06 MMACs = 1.53% MACs, 1.06 ms = 3% latency, 7.67 GFLOPS, 3, 12, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (norm): BatchNorm2d(24 = 0% Params, 0 MACs = 0% MACs, 166.65 us = 0.47% latency, 1.81 GFLOPS, 12, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (act): Hardswish(0 = 0% Params, 0 MACs = 0% MACs, 323.06 us = 0.92% latency, 0 FLOPS)
         )
       )
     )
     (stages): ModuleList(
       (0): OpSequential(
-        6.85 K = 0.07% Params, 20.87 MMACs = 4.02% MACs, 3.19 ms = 6.16% latency, 13.28 GFLOPS
+        3.89 K = 0.05% Params, 11.74 MMACs = 4.43% MACs, 2.55 ms = 7.21% latency, 9.4 GFLOPS
         (op_list): ModuleList(
           (0): ResidualBlock(
-            6.85 K = 0.07% Params, 20.87 MMACs = 4.02% MACs, 3.15 ms = 6.08% latency, 13.45 GFLOPS
+            3.89 K = 0.05% Params, 11.74 MMACs = 4.43% MACs, 2.5 ms = 7.07% latency, 9.59 GFLOPS
             (main): FusedMBConv(
-              6.85 K = 0.07% Params, 20.87 MMACs = 4.02% MACs, 3.11 ms = 6% latency, 13.63 GFLOPS
+              3.89 K = 0.05% Params, 11.74 MMACs = 4.43% MACs, 2.45 ms = 6.93% latency, 9.78 GFLOPS
               (spatial_conv): ConvLayer(
-                4.74 K = 0.05% Params, 14.45 MMACs = 2.78% MACs, 2.13 ms = 4.11% latency, 13.77 GFLOPS
-                (conv): Conv2d(4.61 K = 0.04% Params, 14.45 MMACs = 2.78% MACs, 1.47 ms = 2.83% latency, 19.7 GFLOPS, 16, 64, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), groups=2, bias=False)
-                (norm): BatchNorm2d(128 = 0% Params, 0 MACs = 0% MACs, 126.36 us = 0.24% latency, 3.18 GFLOPS, 64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-                (act): Hardswish(0 = 0% Params, 0 MACs = 0% MACs, 442.27 us = 0.85% latency, 0 FLOPS)
+                2.69 K = 0.04% Params, 8.13 MMACs = 3.07% MACs, 1.45 ms = 4.12% latency, 11.39 GFLOPS
+                (conv): Conv2d(2.59 K = 0.03% Params, 8.13 MMACs = 3.07% MACs, 1.15 ms = 3.25% latency, 14.18 GFLOPS, 12, 48, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), groups=2, bias=False)
+                (norm): BatchNorm2d(96 = 0% Params, 0 MACs = 0% MACs, 120.88 us = 0.34% latency, 2.49 GFLOPS, 48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (act): Hardswish(0 = 0% Params, 0 MACs = 0% MACs, 78.92 us = 0.22% latency, 0 FLOPS)
               )
               (point_conv): ConvLayer(
-                2.11 K = 0.02% Params, 6.42 MMACs = 1.24% MACs, 910.52 us = 1.76% latency, 14.33 GFLOPS
-                (conv): Conv2d(2.05 K = 0.02% Params, 6.42 MMACs = 1.24% MACs, 744.1 us = 1.44% latency, 17.26 GFLOPS, 64, 32, kernel_size=(1, 1), stride=(1, 1), bias=False)
-                (norm): BatchNorm2d(64 = 0% Params, 0 MACs = 0% MACs, 102.04 us = 0.2% latency, 1.97 GFLOPS, 32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                1.2 K = 0.02% Params, 3.61 MMACs = 1.36% MACs, 921.49 us = 2.61% latency, 8 GFLOPS
+                (conv): Conv2d(1.15 K = 0.02% Params, 3.61 MMACs = 1.36% MACs, 752.45 us = 2.13% latency, 9.6 GFLOPS, 48, 24, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (norm): BatchNorm2d(48 = 0% Params, 0 MACs = 0% MACs, 91.31 us = 0.26% latency, 1.65 GFLOPS, 24, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
               )
             )
           )
         )
       )
       (1): OpSequential(
-        27.01 K = 0.26% Params, 20.87 MMACs = 4.02% MACs, 2 ms = 3.85% latency, 21.06 GFLOPS
+        15.26 K = 0.2% Params, 11.74 MMACs = 4.43% MACs, 1.87 ms = 5.3% latency, 12.67 GFLOPS
         (op_list): ModuleList(
           (0): ResidualBlock(
-            27.01 K = 0.26% Params, 20.87 MMACs = 4.02% MACs, 1.96 ms = 3.78% latency, 21.49 GFLOPS
+            15.26 K = 0.2% Params, 11.74 MMACs = 4.43% MACs, 1.82 ms = 5.17% latency, 13 GFLOPS
             (main): FusedMBConv(
-              27.01 K = 0.26% Params, 20.87 MMACs = 4.02% MACs, 1.92 ms = 3.7% latency, 21.92 GFLOPS
+              15.26 K = 0.2% Params, 11.74 MMACs = 4.43% MACs, 1.77 ms = 5.02% latency, 13.37 GFLOPS
               (spatial_conv): ConvLayer(
-                18.69 K = 0.18% Params, 14.45 MMACs = 2.78% MACs, 1.2 ms = 2.32% latency, 24.18 GFLOPS
-                (conv): Conv2d(18.43 K = 0.18% Params, 14.45 MMACs = 2.78% MACs, 785.59 us = 1.52% latency, 36.79 GFLOPS, 32, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), groups=2, bias=False)
-                (norm): BatchNorm2d(256 = 0% Params, 0 MACs = 0% MACs, 86.78 us = 0.17% latency, 2.31 GFLOPS, 128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-                (act): Hardswish(0 = 0% Params, 0 MACs = 0% MACs, 251.53 us = 0.49% latency, 0 FLOPS)
+                10.56 K = 0.14% Params, 8.13 MMACs = 3.07% MACs, 1.08 ms = 3.05% latency, 15.22 GFLOPS
+                (conv): Conv2d(10.37 K = 0.14% Params, 8.13 MMACs = 3.07% MACs, 789.17 us = 2.24% latency, 20.6 GFLOPS, 24, 96, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), groups=2, bias=False)
+                (norm): BatchNorm2d(192 = 0% Params, 0 MACs = 0% MACs, 94.41 us = 0.27% latency, 1.59 GFLOPS, 96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (act): Hardswish(0 = 0% Params, 0 MACs = 0% MACs, 97.04 us = 0.27% latency, 0 FLOPS)
               )
               (point_conv): ConvLayer(
-                8.32 K = 0.08% Params, 6.42 MMACs = 1.24% MACs, 659.47 us = 1.27% latency, 19.63 GFLOPS
-                (conv): Conv2d(8.19 K = 0.08% Params, 6.42 MMACs = 1.24% MACs, 510.93 us = 0.99% latency, 25.14 GFLOPS, 128, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
-                (norm): BatchNorm2d(128 = 0% Params, 0 MACs = 0% MACs, 87.26 us = 0.17% latency, 1.15 GFLOPS, 64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                4.7 K = 0.06% Params, 3.61 MMACs = 1.36% MACs, 627.99 us = 1.78% latency, 11.63 GFLOPS
+                (conv): Conv2d(4.61 K = 0.06% Params, 3.61 MMACs = 1.36% MACs, 478.74 us = 1.36% latency, 15.09 GFLOPS, 96, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (norm): BatchNorm2d(96 = 0% Params, 0 MACs = 0% MACs, 73.91 us = 0.21% latency, 1.02 GFLOPS, 48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
               )
             )
           )
         )
       )
       (2): OpSequential(
-        1.2 M = 11.59% Params, 219.36 MMACs = 42.21% MACs, 18.75 ms = 36.21% latency, 23.55 GFLOPS
+        471.74 K = 6.25% Params, 86.3 MMACs = 32.59% MACs, 11.71 ms = 33.18% latency, 14.86 GFLOPS
         (op_list): ModuleList(
           (0): ResidualBlock(
-            107.26 K = 1.04% Params, 20.87 MMACs = 4.02% MACs, 1.62 ms = 3.13% latency, 25.87 GFLOPS
+            60.48 K = 0.8% Params, 11.74 MMACs = 4.43% MACs, 1.38 ms = 3.9% latency, 17.12 GFLOPS
             (main): FusedMBConv(
-              107.26 K = 1.04% Params, 20.87 MMACs = 4.02% MACs, 1.58 ms = 3.06% latency, 26.46 GFLOPS
+              60.48 K = 0.8% Params, 11.74 MMACs = 4.43% MACs, 1.33 ms = 3.78% latency, 17.69 GFLOPS
               (spatial_conv): ConvLayer(
-                74.24 K = 0.72% Params, 14.45 MMACs = 2.78% MACs, 973.94 us = 1.88% latency, 29.78 GFLOPS
-                (conv): Conv2d(73.73 K = 0.71% Params, 14.45 MMACs = 2.78% MACs, 577.21 us = 1.11% latency, 50.07 GFLOPS, 64, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), groups=2, bias=False)
-                (norm): BatchNorm2d(512 = 0% Params, 0 MACs = 0% MACs, 111.58 us = 0.22% latency, 899.37 MFLOPS, 256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-                (act): Hardswish(0 = 0% Params, 0 MACs = 0% MACs, 187.87 us = 0.36% latency, 0 FLOPS)
+                41.86 K = 0.55% Params, 8.13 MMACs = 3.07% MACs, 726.22 us = 2.06% latency, 22.49 GFLOPS
+                (conv): Conv2d(41.47 K = 0.55% Params, 8.13 MMACs = 3.07% MACs, 494 us = 1.4% latency, 32.91 GFLOPS, 48, 192, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), groups=2, bias=False)
+                (norm): BatchNorm2d(384 = 0.01% Params, 0 MACs = 0% MACs, 73.43 us = 0.21% latency, 1.02 GFLOPS, 192, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (act): Hardswish(0 = 0% Params, 0 MACs = 0% MACs, 65.09 us = 0.18% latency, 0 FLOPS)
               )
               (point_conv): ConvLayer(
-                33.02 K = 0.32% Params, 6.42 MMACs = 1.24% MACs, 555.04 us = 1.07% latency, 23.23 GFLOPS
-                (conv): Conv2d(32.77 K = 0.32% Params, 6.42 MMACs = 1.24% MACs, 435.35 us = 0.84% latency, 29.5 GFLOPS, 256, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
-                (norm): BatchNorm2d(256 = 0% Params, 0 MACs = 0% MACs, 62.23 us = 0.12% latency, 806.33 MFLOPS, 128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                18.62 K = 0.25% Params, 3.61 MMACs = 1.36% MACs, 544.55 us = 1.54% latency, 13.34 GFLOPS
+                (conv): Conv2d(18.43 K = 0.24% Params, 3.61 MMACs = 1.36% MACs, 393.63 us = 1.12% latency, 18.36 GFLOPS, 192, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (norm): BatchNorm2d(192 = 0% Params, 0 MACs = 0% MACs, 79.63 us = 0.23% latency, 472.57 MFLOPS, 96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
               )
             )
           )
           (1): CPUBoneBlock(
-            364.29 K = 3.52% Params, 66.16 MMACs = 12.73% MACs, 6.32 ms = 12.2% latency, 21.08 GFLOPS
+            205.63 K = 2.73% Params, 37.28 MMACs = 14.08% MACs, 5.32 ms = 15.08% latency, 14.13 GFLOPS
             (total): Sequential(
-              364.29 K = 3.52% Params, 66.16 MMACs = 12.73% MACs, 6.28 ms = 12.13% latency, 21.21 GFLOPS
+              205.63 K = 2.73% Params, 37.28 MMACs = 14.08% MACs, 5.28 ms = 14.94% latency, 14.26 GFLOPS
               (0): Sequential(
-                165.89 K = 1.6% Params, 27.63 MMACs = 5.32% MACs, 3.73 ms = 7.19% latency, 14.97 GFLOPS
+                93.7 K = 1.24% Params, 15.6 MMACs = 5.89% MACs, 3.33 ms = 9.44% latency, 9.48 GFLOPS
                 (0): ResidualBlock(
-                  33.92 K = 0.33% Params, 1.94 MMACs = 0.37% MACs, 1.54 ms = 2.98% latency, 2.62 GFLOPS
+                  19.3 K = 0.26% Params, 1.15 MMACs = 0.44% MACs, 1.87 ms = 5.3% latency, 1.3 GFLOPS
                   (main): Sequential(
-                    33.92 K = 0.33% Params, 1.94 MMACs = 0.37% MACs, 1.44 ms = 2.78% latency, 2.81 GFLOPS
-                    (0): GroupNorm(256 = 0% Params, 0 MACs = 0% MACs, 93.94 us = 0.18% latency, 1.34 GFLOPS, 1, 128, eps=1e-05, affine=True)
+                    19.3 K = 0.26% Params, 1.15 MMACs = 0.44% MACs, 1.74 ms = 4.93% latency, 1.4 GFLOPS
+                    (0): GroupNorm(192 = 0% Params, 0 MACs = 0% MACs, 97.04 us = 0.27% latency, 969.53 MFLOPS, 1, 96, eps=1e-05, affine=True)
                     (1): ConvAttention(
-                      33.66 K = 0.33% Params, 1.94 MMACs = 0.37% MACs, 1.29 ms = 2.49% latency, 3.04 GFLOPS
+                      19.1 K = 0.25% Params, 1.15 MMACs = 0.44% MACs, 1.5 ms = 4.25% latency, 1.56 GFLOPS
                       (conv_proj): ConvLayer(
-                        768 = 0.01% Params, 25.09 KMACs = 0% MACs, 314.47 us = 0.61% latency, 199.44 MFLOPS
-                        (conv): Conv2d(512 = 0% Params, 25.09 KMACs = 0% MACs, 199.56 us = 0.39% latency, 251.44 MFLOPS, 128, 128, kernel_size=(2, 2), stride=(2, 2), groups=128, bias=False)
-                        (norm): BatchNorm2d(256 = 0% Params, 0 MACs = 0% MACs, 57.7 us = 0.11% latency, 217.41 MFLOPS, 128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                        576 = 0.01% Params, 18.82 KMACs = 0.01% MACs, 385.28 us = 1.09% latency, 122.09 MFLOPS
+                        (conv): Conv2d(384 = 0.01% Params, 18.82 KMACs = 0.01% MACs, 246.29 us = 0.7% latency, 152.8 MFLOPS, 96, 96, kernel_size=(2, 2), stride=(2, 2), groups=96, bias=False)
+                        (norm): BatchNorm2d(192 = 0% Params, 0 MACs = 0% MACs, 66.52 us = 0.19% latency, 141.43 MFLOPS, 96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
                       )
                       (pwise): Sequential(
-                        24.58 K = 0.24% Params, 1.2 MMACs = 0.23% MACs, 149.25 us = 0.29% latency, 16.14 GFLOPS
-                        (0): Conv2d(24.58 K = 0.24% Params, 1.2 MMACs = 0.23% MACs, 114.68 us = 0.22% latency, 21 GFLOPS, 128, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                        13.82 K = 0.18% Params, 677.38 KMACs = 0.26% MACs, 188.11 us = 0.53% latency, 7.2 GFLOPS
+                        (0): Conv2d(13.82 K = 0.18% Params, 677.38 KMACs = 0.26% MACs, 142.81 us = 0.4% latency, 9.49 GFLOPS, 96, 144, kernel_size=(1, 1), stride=(1, 1), bias=False)
                       )
-                      (sda): SDALayer(0 = 0% Params, 307.33 KMACs = 0.06% MACs, 233.89 us = 0.45% latency, 2.65 GFLOPS)
-                      (o_proj): Identity(0 = 0% Params, 0 MACs = 0% MACs, 21.46 us = 0.04% latency, 0 FLOPS)
+                      (sda): SDALayer(0 = 0% Params, 230.5 KMACs = 0.09% MACs, 218.39 us = 0.62% latency, 2.12 GFLOPS)
+                      (o_proj): Identity(0 = 0% Params, 0 MACs = 0% MACs, 23.84 us = 0.07% latency, 0 FLOPS)
                       (upsampling): Sequential(
-                        8.32 K = 0.08% Params, 401.41 KMACs = 0.08% MACs, 324.01 us = 0.63% latency, 2.57 GFLOPS
-                        (0): Conv2d(8.32 K = 0.08% Params, 401.41 KMACs = 0.08% MACs, 95.84 us = 0.19% latency, 8.44 GFLOPS, 64, 128, kernel_size=(1, 1), stride=(1, 1))
-                        (1): Upsample(0 = 0% Params, 0 MACs = 0% MACs, 170.23 us = 0.33% latency, 147.38 MFLOPS, scale_factor=2.0, mode='nearest')
+                        4.7 K = 0.06% Params, 225.79 KMACs = 0.09% MACs, 446.8 us = 1.27% latency, 1.06 GFLOPS
+                        (0): Conv2d(4.7 K = 0.06% Params, 225.79 KMACs = 0.09% MACs, 113.25 us = 0.32% latency, 4.03 GFLOPS, 48, 96, kernel_size=(1, 1), stride=(1, 1))
+                        (1): Upsample(0 = 0% Params, 0 MACs = 0% MACs, 265.12 us = 0.75% latency, 70.97 MFLOPS, scale_factor=2.0, mode='nearest')
                       )
                     )
                   )
-                  (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 16.45 us = 0.03% latency, 0 FLOPS)
+                  (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 21.93 us = 0.06% latency, 0 FLOPS)
                 )
                 (1): ResidualBlock(
-                  131.97 K = 1.27% Params, 25.69 MMACs = 4.94% MACs, 2.13 ms = 4.11% latency, 24.3 GFLOPS
+                  74.4 K = 0.99% Params, 14.45 MMACs = 5.46% MACs, 1.4 ms = 3.97% latency, 20.83 GFLOPS
                   (main): Sequential(
-                    131.97 K = 1.27% Params, 25.69 MMACs = 4.94% MACs, 2.02 ms = 3.9% latency, 25.62 GFLOPS
-                    (0): GroupNorm(256 = 0% Params, 0 MACs = 0% MACs, 116.59 us = 0.23% latency, 1.08 GFLOPS, 1, 128, eps=1e-05, affine=True)
-                    (1): Conv2d(66.05 K = 0.64% Params, 12.85 MMACs = 2.47% MACs, 959.16 us = 1.85% latency, 26.89 GFLOPS, 128, 512, kernel_size=(1, 1), stride=(1, 1))
-                    (2): GELU(0 = 0% Params, 0 MACs = 0% MACs, 106.33 us = 0.21% latency, 943.74 MFLOPS, approximate='none')
-                    (3): Conv2d(65.66 K = 0.63% Params, 12.85 MMACs = 2.47% MACs, 671.86 us = 1.3% latency, 38.27 GFLOPS, 512, 128, kernel_size=(1, 1), stride=(1, 1))
-                    (4): Dropout(0 = 0% Params, 0 MACs = 0% MACs, 36.95 us = 0.07% latency, 0 FLOPS, p=0.1, inplace=False)
+                    74.4 K = 0.99% Params, 14.45 MMACs = 5.46% MACs, 1.28 ms = 3.63% latency, 22.77 GFLOPS
+                    (0): GroupNorm(192 = 0% Params, 0 MACs = 0% MACs, 130.89 us = 0.37% latency, 718.76 MFLOPS, 1, 96, eps=1e-05, affine=True)
+                    (1): Conv2d(37.25 K = 0.49% Params, 7.23 MMACs = 2.73% MACs, 289.44 us = 0.82% latency, 50.19 GFLOPS, 96, 384, kernel_size=(1, 1), stride=(1, 1))
+                    (2): GELU(0 = 0% Params, 0 MACs = 0% MACs, 202.42 us = 0.57% latency, 371.83 MFLOPS, approximate='none')
+                    (3): Conv2d(36.96 K = 0.49% Params, 7.23 MMACs = 2.73% MACs, 477.08 us = 1.35% latency, 30.33 GFLOPS, 384, 96, kernel_size=(1, 1), stride=(1, 1))
+                    (4): Dropout(0 = 0% Params, 0 MACs = 0% MACs, 41.96 us = 0.12% latency, 0 FLOPS, p=0.1, inplace=False)
                   )
-                  (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 16.21 us = 0.03% latency, 0 FLOPS)
+                  (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 21.46 us = 0.06% latency, 0 FLOPS)
                 )
               )
               (1): ResidualBlock(
-                198.4 K = 1.92% Params, 38.54 MMACs = 7.41% MACs, 2.5 ms = 4.83% latency, 30.95 GFLOPS
+                111.94 K = 1.48% Params, 21.68 MMACs = 8.19% MACs, 1.88 ms = 5.32% latency, 23.24 GFLOPS
                 (main): FusedMBConv(
-                  198.4 K = 1.92% Params, 38.54 MMACs = 7.41% MACs, 2.4 ms = 4.63% latency, 32.29 GFLOPS
+                  111.94 K = 1.48% Params, 21.68 MMACs = 8.19% MACs, 1.76 ms = 5% latency, 24.72 GFLOPS
                   (spatial_conv): ConvLayer(
-                    132.61 K = 1.28% Params, 25.69 MMACs = 4.94% MACs, 1.47 ms = 2.83% latency, 35.21 GFLOPS
+                    74.88 K = 0.99% Params, 14.45 MMACs = 5.46% MACs, 1.04 ms = 2.95% latency, 27.96 GFLOPS
                     (conv): Sequential(
-                      131.58 K = 1.27% Params, 25.69 MMACs = 4.94% MACs, 1.05 ms = 2.03% latency, 48.87 GFLOPS
-                      (0): ZeroPad2d(0 = 0% Params, 0 MACs = 0% MACs, 82.97 us = 0.16% latency, 0 FLOPS, (1, 0, 1, 0))
-                      (1): Conv2d(131.58 K = 1.27% Params, 25.69 MMACs = 4.94% MACs, 908.37 us = 1.75% latency, 56.67 GFLOPS, 128, 512, kernel_size=(2, 2), stride=(1, 1), groups=2)
+                      74.11 K = 0.98% Params, 14.45 MMACs = 5.46% MACs, 729.56 us = 2.07% latency, 39.72 GFLOPS
+                      (0): ZeroPad2d(0 = 0% Params, 0 MACs = 0% MACs, 90.6 us = 0.26% latency, 0 FLOPS, (1, 0, 1, 0))
+                      (1): Conv2d(74.11 K = 0.98% Params, 14.45 MMACs = 5.46% MACs, 568.39 us = 1.61% latency, 50.98 GFLOPS, 96, 384, kernel_size=(2, 2), stride=(1, 1), groups=2)
                     )
-                    (norm): BatchNorm2d(1.02 K = 0.01% Params, 0 MACs = 0% MACs, 92.51 us = 0.18% latency, 2.17 GFLOPS, 512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-                    (act): Hardswish(0 = 0% Params, 0 MACs = 0% MACs, 245.33 us = 0.47% latency, 0 FLOPS)
+                    (norm): BatchNorm2d(768 = 0.01% Params, 0 MACs = 0% MACs, 86.31 us = 0.24% latency, 1.74 GFLOPS, 384, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                    (act): Hardswish(0 = 0% Params, 0 MACs = 0% MACs, 127.32 us = 0.36% latency, 0 FLOPS)
                   )
                   (point_conv): ConvLayer(
-                    65.79 K = 0.64% Params, 12.85 MMACs = 2.47% MACs, 869.51 us = 1.68% latency, 29.6 GFLOPS
-                    (conv): Conv2d(65.54 K = 0.63% Params, 12.85 MMACs = 2.47% MACs, 746.73 us = 1.44% latency, 34.4 GFLOPS, 512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
-                    (norm): BatchNorm2d(256 = 0% Params, 0 MACs = 0% MACs, 64.37 us = 0.12% latency, 779.46 MFLOPS, 128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                    37.06 K = 0.49% Params, 7.23 MMACs = 2.73% MACs, 653.27 us = 1.85% latency, 22.18 GFLOPS
+                    (conv): Conv2d(36.86 K = 0.49% Params, 7.23 MMACs = 2.73% MACs, 508.31 us = 1.44% latency, 28.43 GFLOPS, 384, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                    (norm): BatchNorm2d(192 = 0% Params, 0 MACs = 0% MACs, 70.33 us = 0.2% latency, 535.05 MFLOPS, 96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
                   )
                 )
-                (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 17.17 us = 0.03% latency, 0 FLOPS)
+                (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 20.74 us = 0.06% latency, 0 FLOPS)
               )
             )
           )
           (2): CPUBoneBlock(
-            364.29 K = 3.52% Params, 66.16 MMACs = 12.73% MACs, 5.48 ms = 10.58% latency, 24.32 GFLOPS
+            205.63 K = 2.73% Params, 37.28 MMACs = 14.08% MACs, 4.92 ms = 13.93% latency, 15.3 GFLOPS
             (total): Sequential(
-              364.29 K = 3.52% Params, 66.16 MMACs = 12.73% MACs, 5.44 ms = 10.51% latency, 24.48 GFLOPS
+              205.63 K = 2.73% Params, 37.28 MMACs = 14.08% MACs, 4.87 ms = 13.81% latency, 15.43 GFLOPS
               (0): Sequential(
-                165.89 K = 1.6% Params, 27.63 MMACs = 5.32% MACs, 3.28 ms = 6.34% latency, 17 GFLOPS
+                93.7 K = 1.24% Params, 15.6 MMACs = 5.89% MACs, 2.86 ms = 8.11% latency, 11.04 GFLOPS
                 (0): ResidualBlock(
-                  33.92 K = 0.33% Params, 1.94 MMACs = 0.37% MACs, 1.51 ms = 2.91% latency, 2.68 GFLOPS
+                  19.3 K = 0.26% Params, 1.15 MMACs = 0.44% MACs, 1.46 ms = 4.13% latency, 1.67 GFLOPS
                   (main): Sequential(
-                    33.92 K = 0.33% Params, 1.94 MMACs = 0.37% MACs, 1.42 ms = 2.74% latency, 2.85 GFLOPS
-                    (0): GroupNorm(256 = 0% Params, 0 MACs = 0% MACs, 70.57 us = 0.14% latency, 1.78 GFLOPS, 1, 128, eps=1e-05, affine=True)
+                    19.3 K = 0.26% Params, 1.15 MMACs = 0.44% MACs, 1.35 ms = 3.83% latency, 1.8 GFLOPS
+                    (0): GroupNorm(192 = 0% Params, 0 MACs = 0% MACs, 77.25 us = 0.22% latency, 1.22 GFLOPS, 1, 96, eps=1e-05, affine=True)
                     (1): ConvAttention(
-                      33.66 K = 0.33% Params, 1.94 MMACs = 0.37% MACs, 1.29 ms = 2.49% latency, 3.05 GFLOPS
+                      19.1 K = 0.25% Params, 1.15 MMACs = 0.44% MACs, 1.21 ms = 3.41% latency, 1.94 GFLOPS
                       (conv_proj): ConvLayer(
-                        768 = 0.01% Params, 25.09 KMACs = 0% MACs, 366.45 us = 0.71% latency, 171.16 MFLOPS
-                        (conv): Conv2d(512 = 0% Params, 25.09 KMACs = 0% MACs, 200.99 us = 0.39% latency, 249.65 MFLOPS, 128, 128, kernel_size=(2, 2), stride=(2, 2), groups=128, bias=False)
-                        (norm): BatchNorm2d(256 = 0% Params, 0 MACs = 0% MACs, 86.78 us = 0.17% latency, 144.54 MFLOPS, 128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                        576 = 0.01% Params, 18.82 KMACs = 0.01% MACs, 351.91 us = 1% latency, 133.67 MFLOPS
+                        (conv): Conv2d(384 = 0.01% Params, 18.82 KMACs = 0.01% MACs, 209.81 us = 0.59% latency, 179.36 MFLOPS, 96, 96, kernel_size=(2, 2), stride=(2, 2), groups=96, bias=False)
+                        (norm): BatchNorm2d(192 = 0% Params, 0 MACs = 0% MACs, 72.96 us = 0.21% latency, 128.95 MFLOPS, 96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
                       )
                       (pwise): Sequential(
-                        24.58 K = 0.24% Params, 1.2 MMACs = 0.23% MACs, 220.06 us = 0.42% latency, 10.94 GFLOPS
-                        (0): Conv2d(24.58 K = 0.24% Params, 1.2 MMACs = 0.23% MACs, 155.21 us = 0.3% latency, 15.52 GFLOPS, 128, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                        13.82 K = 0.18% Params, 677.38 KMACs = 0.26% MACs, 158.31 us = 0.45% latency, 8.56 GFLOPS
+                        (0): Conv2d(13.82 K = 0.18% Params, 677.38 KMACs = 0.26% MACs, 115.63 us = 0.33% latency, 11.72 GFLOPS, 96, 144, kernel_size=(1, 1), stride=(1, 1), bias=False)
                       )
-                      (sda): SDALayer(0 = 0% Params, 307.33 KMACs = 0.06% MACs, 196.22 us = 0.38% latency, 3.16 GFLOPS)
-                      (o_proj): Identity(0 = 0% Params, 0 MACs = 0% MACs, 19.07 us = 0.04% latency, 0 FLOPS)
+                      (sda): SDALayer(0 = 0% Params, 230.5 KMACs = 0.09% MACs, 198.13 us = 0.56% latency, 2.34 GFLOPS)
+                      (o_proj): Identity(0 = 0% Params, 0 MACs = 0% MACs, 23.13 us = 0.07% latency, 0 FLOPS)
                       (upsampling): Sequential(
-                        8.32 K = 0.08% Params, 401.41 KMACs = 0.08% MACs, 245.81 us = 0.47% latency, 3.39 GFLOPS
-                        (0): Conv2d(8.32 K = 0.08% Params, 401.41 KMACs = 0.08% MACs, 81.3 us = 0.16% latency, 9.95 GFLOPS, 64, 128, kernel_size=(1, 1), stride=(1, 1))
-                        (1): Upsample(0 = 0% Params, 0 MACs = 0% MACs, 108.96 us = 0.21% latency, 230.26 MFLOPS, scale_factor=2.0, mode='nearest')
+                        4.7 K = 0.06% Params, 225.79 KMACs = 0.09% MACs, 260.35 us = 0.74% latency, 1.82 GFLOPS
+                        (0): Conv2d(4.7 K = 0.06% Params, 225.79 KMACs = 0.09% MACs, 91.55 us = 0.26% latency, 4.98 GFLOPS, 48, 96, kernel_size=(1, 1), stride=(1, 1))
+                        (1): Upsample(0 = 0% Params, 0 MACs = 0% MACs, 103.24 us = 0.29% latency, 182.26 MFLOPS, scale_factor=2.0, mode='nearest')
                       )
                     )
                   )
-                  (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 16.45 us = 0.03% latency, 0 FLOPS)
+                  (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 20.74 us = 0.06% latency, 0 FLOPS)
                 )
                 (1): ResidualBlock(
-                  131.97 K = 1.27% Params, 25.69 MMACs = 4.94% MACs, 1.71 ms = 3.29% latency, 30.32 GFLOPS
+                  74.4 K = 0.99% Params, 14.45 MMACs = 5.46% MACs, 1.34 ms = 3.79% latency, 21.79 GFLOPS
                   (main): Sequential(
-                    131.97 K = 1.27% Params, 25.69 MMACs = 4.94% MACs, 1.59 ms = 3.07% latency, 32.52 GFLOPS
-                    (0): GroupNorm(256 = 0% Params, 0 MACs = 0% MACs, 68.19 us = 0.13% latency, 1.84 GFLOPS, 1, 128, eps=1e-05, affine=True)
-                    (1): Conv2d(66.05 K = 0.64% Params, 12.85 MMACs = 2.47% MACs, 754.83 us = 1.46% latency, 34.17 GFLOPS, 128, 512, kernel_size=(1, 1), stride=(1, 1))
-                    (2): GELU(0 = 0% Params, 0 MACs = 0% MACs, 92.27 us = 0.18% latency, 1.09 GFLOPS, approximate='none')
-                    (3): Conv2d(65.66 K = 0.63% Params, 12.85 MMACs = 2.47% MACs, 526.91 us = 1.02% latency, 48.8 GFLOPS, 512, 128, kernel_size=(1, 1), stride=(1, 1))
-                    (4): Dropout(0 = 0% Params, 0 MACs = 0% MACs, 34.09 us = 0.07% latency, 0 FLOPS, p=0.1, inplace=False)
+                    74.4 K = 0.99% Params, 14.45 MMACs = 5.46% MACs, 1.22 ms = 3.46% latency, 23.86 GFLOPS
+                    (0): GroupNorm(192 = 0% Params, 0 MACs = 0% MACs, 76.53 us = 0.22% latency, 1.23 GFLOPS, 1, 96, eps=1e-05, affine=True)
+                    (1): Conv2d(37.25 K = 0.49% Params, 7.23 MMACs = 2.73% MACs, 256.3 us = 0.73% latency, 56.68 GFLOPS, 96, 384, kernel_size=(1, 1), stride=(1, 1))
+                    (2): GELU(0 = 0% Params, 0 MACs = 0% MACs, 199.32 us = 0.56% latency, 377.61 MFLOPS, approximate='none')
+                    (3): Conv2d(36.96 K = 0.49% Params, 7.23 MMACs = 2.73% MACs, 514.27 us = 1.46% latency, 28.14 GFLOPS, 384, 96, kernel_size=(1, 1), stride=(1, 1))
+                    (4): Dropout(0 = 0% Params, 0 MACs = 0% MACs, 39.34 us = 0.11% latency, 0 FLOPS, p=0.1, inplace=False)
                   )
-                  (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 16.21 us = 0.03% latency, 0 FLOPS)
+                  (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 21.22 us = 0.06% latency, 0 FLOPS)
                 )
               )
               (1): ResidualBlock(
-                198.4 K = 1.92% Params, 38.54 MMACs = 7.41% MACs, 2.1 ms = 4.06% latency, 36.8 GFLOPS
+                111.94 K = 1.48% Params, 21.68 MMACs = 8.19% MACs, 1.95 ms = 5.52% latency, 22.38 GFLOPS
                 (main): FusedMBConv(
-                  198.4 K = 1.92% Params, 38.54 MMACs = 7.41% MACs, 2 ms = 3.86% latency, 38.76 GFLOPS
+                  111.94 K = 1.48% Params, 21.68 MMACs = 8.19% MACs, 1.84 ms = 5.2% latency, 23.75 GFLOPS
                   (spatial_conv): ConvLayer(
-                    132.61 K = 1.28% Params, 25.69 MMACs = 4.94% MACs, 1.22 ms = 2.35% latency, 42.39 GFLOPS
+                    74.88 K = 0.99% Params, 14.45 MMACs = 5.46% MACs, 1.12 ms = 3.17% latency, 26.02 GFLOPS
                     (conv): Sequential(
-                      131.58 K = 1.27% Params, 25.69 MMACs = 4.94% MACs, 895.74 us = 1.73% latency, 57.47 GFLOPS
-                      (0): ZeroPad2d(0 = 0% Params, 0 MACs = 0% MACs, 100.14 us = 0.19% latency, 0 FLOPS, (1, 0, 1, 0))
-                      (1): Conv2d(131.58 K = 1.27% Params, 25.69 MMACs = 4.94% MACs, 735.52 us = 1.42% latency, 69.99 GFLOPS, 128, 512, kernel_size=(2, 2), stride=(1, 1), groups=2)
+                      74.11 K = 0.98% Params, 14.45 MMACs = 5.46% MACs, 800.85 us = 2.27% latency, 36.18 GFLOPS
+                      (0): ZeroPad2d(0 = 0% Params, 0 MACs = 0% MACs, 79.87 us = 0.23% latency, 0 FLOPS, (1, 0, 1, 0))
+                      (1): Conv2d(74.11 K = 0.98% Params, 14.45 MMACs = 5.46% MACs, 653.27 us = 1.85% latency, 44.36 GFLOPS, 96, 384, kernel_size=(2, 2), stride=(1, 1), groups=2)
                     )
-                    (norm): BatchNorm2d(1.02 K = 0.01% Params, 0 MACs = 0% MACs, 84.88 us = 0.16% latency, 2.36 GFLOPS, 512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-                    (act): Hardswish(0 = 0% Params, 0 MACs = 0% MACs, 159.74 us = 0.31% latency, 0 FLOPS)
+                    (norm): BatchNorm2d(768 = 0.01% Params, 0 MACs = 0% MACs, 84.16 us = 0.24% latency, 1.79 GFLOPS, 384, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                    (act): Hardswish(0 = 0% Params, 0 MACs = 0% MACs, 137.09 us = 0.39% latency, 0 FLOPS)
                   )
                   (point_conv): ConvLayer(
-                    65.79 K = 0.64% Params, 12.85 MMACs = 2.47% MACs, 716.21 us = 1.38% latency, 35.94 GFLOPS
-                    (conv): Conv2d(65.54 K = 0.63% Params, 12.85 MMACs = 2.47% MACs, 593.42 us = 1.15% latency, 43.29 GFLOPS, 512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
-                    (norm): BatchNorm2d(256 = 0% Params, 0 MACs = 0% MACs, 64.37 us = 0.12% latency, 779.46 MFLOPS, 128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                    37.06 K = 0.49% Params, 7.23 MMACs = 2.73% MACs, 649.21 us = 1.84% latency, 22.32 GFLOPS
+                    (conv): Conv2d(36.86 K = 0.49% Params, 7.23 MMACs = 2.73% MACs, 505.69 us = 1.43% latency, 28.58 GFLOPS, 384, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                    (norm): BatchNorm2d(192 = 0% Params, 0 MACs = 0% MACs, 70.57 us = 0.2% latency, 533.24 MFLOPS, 96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
                   )
                 )
-                (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 16.69 us = 0.03% latency, 0 FLOPS)
-              )
-            )
-          )
-          (3): CPUBoneBlock(
-            364.29 K = 3.52% Params, 66.16 MMACs = 12.73% MACs, 5.24 ms = 10.11% latency, 25.44 GFLOPS
-            (total): Sequential(
-              364.29 K = 3.52% Params, 66.16 MMACs = 12.73% MACs, 5.2 ms = 10.04% latency, 25.61 GFLOPS
-              (0): Sequential(
-                165.89 K = 1.6% Params, 27.63 MMACs = 5.32% MACs, 3.05 ms = 5.89% latency, 18.28 GFLOPS
-                (0): ResidualBlock(
-                  33.92 K = 0.33% Params, 1.94 MMACs = 0.37% MACs, 1.31 ms = 2.53% latency, 3.1 GFLOPS
-                  (main): Sequential(
-                    33.92 K = 0.33% Params, 1.94 MMACs = 0.37% MACs, 1.21 ms = 2.35% latency, 3.33 GFLOPS
-                    (0): GroupNorm(256 = 0% Params, 0 MACs = 0% MACs, 70.57 us = 0.14% latency, 1.78 GFLOPS, 1, 128, eps=1e-05, affine=True)
-                    (1): ConvAttention(
-                      33.66 K = 0.33% Params, 1.94 MMACs = 0.37% MACs, 1.09 ms = 2.11% latency, 3.58 GFLOPS
-                      (conv_proj): ConvLayer(
-                        768 = 0.01% Params, 25.09 KMACs = 0% MACs, 327.59 us = 0.63% latency, 191.46 MFLOPS
-                        (conv): Conv2d(512 = 0% Params, 25.09 KMACs = 0% MACs, 215.77 us = 0.42% latency, 232.55 MFLOPS, 128, 128, kernel_size=(2, 2), stride=(2, 2), groups=128, bias=False)
-                        (norm): BatchNorm2d(256 = 0% Params, 0 MACs = 0% MACs, 55.31 us = 0.11% latency, 226.78 MFLOPS, 128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-                      )
-                      (pwise): Sequential(
-                        24.58 K = 0.24% Params, 1.2 MMACs = 0.23% MACs, 132.08 us = 0.26% latency, 18.23 GFLOPS
-                        (0): Conv2d(24.58 K = 0.24% Params, 1.2 MMACs = 0.23% MACs, 99.66 us = 0.19% latency, 24.17 GFLOPS, 128, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
-                      )
-                      (sda): SDALayer(0 = 0% Params, 307.33 KMACs = 0.06% MACs, 184.06 us = 0.36% latency, 3.37 GFLOPS)
-                      (o_proj): Identity(0 = 0% Params, 0 MACs = 0% MACs, 20.03 us = 0.04% latency, 0 FLOPS)
-                      (upsampling): Sequential(
-                        8.32 K = 0.08% Params, 401.41 KMACs = 0.08% MACs, 235.56 us = 0.45% latency, 3.54 GFLOPS
-                        (0): Conv2d(8.32 K = 0.08% Params, 401.41 KMACs = 0.08% MACs, 77.25 us = 0.15% latency, 10.47 GFLOPS, 64, 128, kernel_size=(1, 1), stride=(1, 1))
-                        (1): Upsample(0 = 0% Params, 0 MACs = 0% MACs, 104.67 us = 0.2% latency, 239.7 MFLOPS, scale_factor=2.0, mode='nearest')
-                      )
-                    )
-                  )
-                  (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 15.74 us = 0.03% latency, 0 FLOPS)
-                )
-                (1): ResidualBlock(
-                  131.97 K = 1.27% Params, 25.69 MMACs = 4.94% MACs, 1.68 ms = 3.24% latency, 30.83 GFLOPS
-                  (main): Sequential(
-                    131.97 K = 1.27% Params, 25.69 MMACs = 4.94% MACs, 1.54 ms = 2.98% latency, 33.56 GFLOPS
-                    (0): GroupNorm(256 = 0% Params, 0 MACs = 0% MACs, 69.14 us = 0.13% latency, 1.81 GFLOPS, 1, 128, eps=1e-05, affine=True)
-                    (1): Conv2d(66.05 K = 0.64% Params, 12.85 MMACs = 2.47% MACs, 680.45 us = 1.31% latency, 37.9 GFLOPS, 128, 512, kernel_size=(1, 1), stride=(1, 1))
-                    (2): GELU(0 = 0% Params, 0 MACs = 0% MACs, 92.27 us = 0.18% latency, 1.09 GFLOPS, approximate='none')
-                    (3): Conv2d(65.66 K = 0.63% Params, 12.85 MMACs = 2.47% MACs, 536.92 us = 1.04% latency, 47.89 GFLOPS, 512, 128, kernel_size=(1, 1), stride=(1, 1))
-                    (4): Dropout(0 = 0% Params, 0 MACs = 0% MACs, 35.29 us = 0.07% latency, 0 FLOPS, p=0.1, inplace=False)
-                  )
-                  (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 30.28 us = 0.06% latency, 0 FLOPS)
-                )
-              )
-              (1): ResidualBlock(
-                198.4 K = 1.92% Params, 38.54 MMACs = 7.41% MACs, 2.09 ms = 4.04% latency, 36.99 GFLOPS
-                (main): FusedMBConv(
-                  198.4 K = 1.92% Params, 38.54 MMACs = 7.41% MACs, 1.98 ms = 3.82% latency, 39.12 GFLOPS
-                  (spatial_conv): ConvLayer(
-                    132.61 K = 1.28% Params, 25.69 MMACs = 4.94% MACs, 1.22 ms = 2.35% latency, 42.4 GFLOPS
-                    (conv): Sequential(
-                      131.58 K = 1.27% Params, 25.69 MMACs = 4.94% MACs, 872.14 us = 1.68% latency, 59.03 GFLOPS
-                      (0): ZeroPad2d(0 = 0% Params, 0 MACs = 0% MACs, 90.12 us = 0.17% latency, 0 FLOPS, (1, 0, 1, 0))
-                      (1): Conv2d(131.58 K = 1.27% Params, 25.69 MMACs = 4.94% MACs, 721.69 us = 1.39% latency, 71.33 GFLOPS, 128, 512, kernel_size=(2, 2), stride=(1, 1), groups=2)
-                    )
-                    (norm): BatchNorm2d(1.02 K = 0.01% Params, 0 MACs = 0% MACs, 85.59 us = 0.17% latency, 2.34 GFLOPS, 512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-                    (act): Hardswish(0 = 0% Params, 0 MACs = 0% MACs, 170.47 us = 0.33% latency, 0 FLOPS)
-                  )
-                  (point_conv): ConvLayer(
-                    65.79 K = 0.64% Params, 12.85 MMACs = 2.47% MACs, 681.4 us = 1.32% latency, 37.78 GFLOPS
-                    (conv): Conv2d(65.54 K = 0.63% Params, 12.85 MMACs = 2.47% MACs, 559.33 us = 1.08% latency, 45.93 GFLOPS, 512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
-                    (norm): BatchNorm2d(256 = 0% Params, 0 MACs = 0% MACs, 63.66 us = 0.12% latency, 788.21 MFLOPS, 128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-                  )
-                )
-                (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 16.45 us = 0.03% latency, 0 FLOPS)
+                (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 20.98 us = 0.06% latency, 0 FLOPS)
               )
             )
           )
         )
       )
       (3): OpSequential(
-        4.66 M = 45.04% Params, 229.86 MMACs = 44.23% MACs, 22.47 ms = 43.38% latency, 20.54 GFLOPS
+        2.69 M = 35.68% Params, 132.46 MMACs = 50.02% MACs, 14.71 ms = 41.67% latency, 18.09 GFLOPS
         (op_list): ModuleList(
           (0): ResidualBlock(
-            427.52 K = 4.13% Params, 20.87 MMACs = 4.02% MACs, 1.55 ms = 2.99% latency, 27.03 GFLOPS
+            240.77 K = 3.19% Params, 11.74 MMACs = 4.43% MACs, 1.2 ms = 3.41% latency, 19.55 GFLOPS
             (main): FusedMBConv(
-              427.52 K = 4.13% Params, 20.87 MMACs = 4.02% MACs, 1.51 ms = 2.92% latency, 27.7 GFLOPS
+              240.77 K = 3.19% Params, 11.74 MMACs = 4.43% MACs, 1.16 ms = 3.29% latency, 20.29 GFLOPS
               (spatial_conv): ConvLayer(
-                295.94 K = 2.86% Params, 14.45 MMACs = 2.78% MACs, 1.08 ms = 2.08% latency, 26.92 GFLOPS
-                (conv): Conv2d(294.91 K = 2.85% Params, 14.45 MMACs = 2.78% MACs, 810.62 us = 1.57% latency, 35.65 GFLOPS, 128, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), groups=2, bias=False)
-                (norm): BatchNorm2d(1.02 K = 0.01% Params, 0 MACs = 0% MACs, 92.03 us = 0.18% latency, 545.22 MFLOPS, 512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-                (act): Hardswish(0 = 0% Params, 0 MACs = 0% MACs, 59.13 us = 0.11% latency, 0 FLOPS)
+                166.66 K = 2.21% Params, 8.13 MMACs = 3.07% MACs, 821.35 us = 2.33% latency, 19.84 GFLOPS
+                (conv): Conv2d(165.89 K = 2.2% Params, 8.13 MMACs = 3.07% MACs, 611.31 us = 1.73% latency, 26.59 GFLOPS, 96, 384, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), groups=2, bias=False)
+                (norm): BatchNorm2d(768 = 0.01% Params, 0 MACs = 0% MACs, 71.29 us = 0.2% latency, 527.89 MFLOPS, 384, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (act): Hardswish(0 = 0% Params, 0 MACs = 0% MACs, 43.63 us = 0.12% latency, 0 FLOPS)
               )
               (point_conv): ConvLayer(
-                131.58 K = 1.27% Params, 6.42 MMACs = 1.24% MACs, 380.28 us = 0.73% latency, 33.84 GFLOPS
-                (conv): Conv2d(131.07 K = 1.27% Params, 6.42 MMACs = 1.24% MACs, 256.3 us = 0.49% latency, 50.12 GFLOPS, 512, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
-                (norm): BatchNorm2d(512 = 0% Params, 0 MACs = 0% MACs, 64.37 us = 0.12% latency, 389.73 MFLOPS, 256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                74.11 K = 0.98% Params, 3.61 MMACs = 1.36% MACs, 274.42 us = 0.78% latency, 26.4 GFLOPS
+                (conv): Conv2d(73.73 K = 0.98% Params, 3.61 MMACs = 1.36% MACs, 140.91 us = 0.4% latency, 51.28 GFLOPS, 384, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (norm): BatchNorm2d(384 = 0.01% Params, 0 MACs = 0% MACs, 63.9 us = 0.18% latency, 294.48 MFLOPS, 192, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
               )
             )
           )
           (1): CPUBoneBlock(
-            1.06 M = 10.23% Params, 52.25 MMACs = 10.05% MACs, 4.94 ms = 9.53% latency, 21.25 GFLOPS
+            816.77 K = 10.83% Params, 40.24 MMACs = 15.2% MACs, 4.62 ms = 13.1% latency, 17.48 GFLOPS
             (total): Sequential(
-              1.06 M = 10.23% Params, 52.25 MMACs = 10.05% MACs, 4.9 ms = 9.46% latency, 21.41 GFLOPS
+              816.77 K = 10.83% Params, 40.24 MMACs = 15.2% MACs, 4.58 ms = 12.97% latency, 17.65 GFLOPS
               (0): Sequential(
-                659.46 K = 6.37% Params, 32.78 MMACs = 6.31% MACs, 2.93 ms = 5.66% latency, 22.45 GFLOPS
+                371.71 K = 4.93% Params, 18.56 MMACs = 7.01% MACs, 2.74 ms = 7.76% latency, 13.63 GFLOPS
                 (0): ResidualBlock(
-                  133.38 K = 1.29% Params, 7.09 MMACs = 1.36% MACs, 1.5 ms = 2.89% latency, 9.54 GFLOPS
+                  75.46 K = 1% Params, 4.11 MMACs = 1.55% MACs, 1.57 ms = 4.46% latency, 5.27 GFLOPS
                   (main): Sequential(
-                    133.38 K = 1.29% Params, 7.09 MMACs = 1.36% MACs, 1.4 ms = 2.71% latency, 10.19 GFLOPS
-                    (0): GroupNorm(512 = 0% Params, 0 MACs = 0% MACs, 67.71 us = 0.13% latency, 926.29 MFLOPS, 1, 256, eps=1e-05, affine=True)
+                    75.46 K = 1% Params, 4.11 MMACs = 1.55% MACs, 1.47 ms = 4.17% latency, 5.64 GFLOPS
+                    (0): GroupNorm(384 = 0.01% Params, 0 MACs = 0% MACs, 70.81 us = 0.2% latency, 664.31 MFLOPS, 1, 192, eps=1e-05, affine=True)
                     (1): ConvAttention(
-                      132.86 K = 1.28% Params, 7.09 MMACs = 1.36% MACs, 1.28 ms = 2.48% latency, 11.09 GFLOPS
+                      75.07 K = 1% Params, 4.11 MMACs = 1.55% MACs, 1.34 ms = 3.79% latency, 6.18 GFLOPS
                       (conv_proj): ConvLayer(
-                        1.54 K = 0.01% Params, 50.18 KMACs = 0.01% MACs, 473.74 us = 0.91% latency, 264.79 MFLOPS
+                        1.15 K = 0.02% Params, 37.63 KMACs = 0.01% MACs, 515.7 us = 1.46% latency, 182.43 MFLOPS
                         (conv): Sequential(
-                          1.02 K = 0.01% Params, 50.18 KMACs = 0.01% MACs, 357.15 us = 0.69% latency, 280.98 MFLOPS
-                          (0): ZeroPad2d(0 = 0% Params, 0 MACs = 0% MACs, 77.96 us = 0.15% latency, 0 FLOPS, (1, 0, 1, 0))
-                          (1): Conv2d(1.02 K = 0.01% Params, 50.18 KMACs = 0.01% MACs, 225.31 us = 0.44% latency, 445.4 MFLOPS, 256, 256, kernel_size=(2, 2), stride=(1, 1), groups=256, bias=False)
+                          768 = 0.01% Params, 37.63 KMACs = 0.01% MACs, 383.85 us = 1.09% latency, 196.07 MFLOPS
+                          (0): ZeroPad2d(0 = 0% Params, 0 MACs = 0% MACs, 88.69 us = 0.25% latency, 0 FLOPS, (1, 0, 1, 0))
+                          (1): Conv2d(768 = 0.01% Params, 37.63 KMACs = 0.01% MACs, 223.88 us = 0.63% latency, 336.19 MFLOPS, 192, 192, kernel_size=(2, 2), stride=(1, 1), groups=192, bias=False)
                         )
-                        (norm): BatchNorm2d(512 = 0% Params, 0 MACs = 0% MACs, 60.8 us = 0.12% latency, 412.65 MFLOPS, 256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                        (norm): BatchNorm2d(384 = 0.01% Params, 0 MACs = 0% MACs, 64.13 us = 0.18% latency, 293.38 MFLOPS, 192, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
                       )
                       (pwise): Sequential(
-                        98.3 K = 0.95% Params, 4.82 MMACs = 0.93% MACs, 232.93 us = 0.45% latency, 41.36 GFLOPS
-                        (0): Conv2d(98.3 K = 0.95% Params, 4.82 MMACs = 0.93% MACs, 198.84 us = 0.38% latency, 48.45 GFLOPS, 256, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                        55.3 K = 0.73% Params, 2.71 MMACs = 1.02% MACs, 159.98 us = 0.45% latency, 33.87 GFLOPS
+                        (0): Conv2d(55.3 K = 0.73% Params, 2.71 MMACs = 1.02% MACs, 117.54 us = 0.33% latency, 46.1 GFLOPS, 192, 288, kernel_size=(1, 1), stride=(1, 1), bias=False)
                       )
-                      (sda): SDALayer(0 = 0% Params, 614.66 KMACs = 0.12% MACs, 190.73 us = 0.37% latency, 6.5 GFLOPS)
-                      (o_proj): Identity(0 = 0% Params, 0 MACs = 0% MACs, 19.31 us = 0.04% latency, 0 FLOPS)
+                      (sda): SDALayer(0 = 0% Params, 460.99 KMACs = 0.17% MACs, 215.05 us = 0.61% latency, 4.32 GFLOPS)
+                      (o_proj): Identity(0 = 0% Params, 0 MACs = 0% MACs, 23.84 us = 0.07% latency, 0 FLOPS)
                       (upsampling): Sequential(
-                        33.02 K = 0.32% Params, 1.61 MMACs = 0.31% MACs, 162.12 us = 0.31% latency, 19.88 GFLOPS
-                        (0): Conv2d(33.02 K = 0.32% Params, 1.61 MMACs = 0.31% MACs, 95.84 us = 0.19% latency, 33.64 GFLOPS, 128, 256, kernel_size=(1, 1), stride=(1, 1))
-                        (1): Identity(0 = 0% Params, 0 MACs = 0% MACs, 16.21 us = 0.03% latency, 0 FLOPS)
+                        18.62 K = 0.25% Params, 903.17 KMACs = 0.34% MACs, 185.97 us = 0.53% latency, 9.76 GFLOPS
+                        (0): Conv2d(18.62 K = 0.25% Params, 903.17 KMACs = 0.34% MACs, 94.65 us = 0.27% latency, 19.18 GFLOPS, 96, 192, kernel_size=(1, 1), stride=(1, 1))
+                        (1): Identity(0 = 0% Params, 0 MACs = 0% MACs, 21.7 us = 0.06% latency, 0 FLOPS)
                       )
                     )
                   )
-                  (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 15.74 us = 0.03% latency, 0 FLOPS)
+                  (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 20.27 us = 0.06% latency, 0 FLOPS)
                 )
                 (1): ResidualBlock(
-                  526.08 K = 5.08% Params, 25.69 MMACs = 4.94% MACs, 1.39 ms = 2.68% latency, 37.2 GFLOPS
+                  296.26 K = 3.93% Params, 14.45 MMACs = 5.46% MACs, 1.1 ms = 3.13% latency, 26.29 GFLOPS
                   (main): Sequential(
-                    526.08 K = 5.08% Params, 25.69 MMACs = 4.94% MACs, 1.29 ms = 2.5% latency, 39.86 GFLOPS
-                    (0): GroupNorm(512 = 0% Params, 0 MACs = 0% MACs, 59.13 us = 0.11% latency, 1.06 GFLOPS, 1, 256, eps=1e-05, affine=True)
-                    (1): Conv2d(263.17 K = 2.54% Params, 12.85 MMACs = 2.47% MACs, 364.07 us = 0.7% latency, 70.7 GFLOPS, 256, 1024, kernel_size=(1, 1), stride=(1, 1))
-                    (2): GELU(0 = 0% Params, 0 MACs = 0% MACs, 78.92 us = 0.15% latency, 635.81 MFLOPS, approximate='none')
-                    (3): Conv2d(262.4 K = 2.53% Params, 12.85 MMACs = 2.47% MACs, 648.74 us = 1.25% latency, 39.62 GFLOPS, 1024, 256, kernel_size=(1, 1), stride=(1, 1))
-                    (4): Dropout(0 = 0% Params, 0 MACs = 0% MACs, 32.66 us = 0.06% latency, 0 FLOPS, p=0.1, inplace=False)
+                    296.26 K = 3.93% Params, 14.45 MMACs = 5.46% MACs, 995.4 us = 2.82% latency, 29.17 GFLOPS
+                    (0): GroupNorm(384 = 0.01% Params, 0 MACs = 0% MACs, 64.13 us = 0.18% latency, 733.46 MFLOPS, 1, 192, eps=1e-05, affine=True)
+                    (1): Conv2d(148.22 K = 1.97% Params, 7.23 MMACs = 2.73% MACs, 166.18 us = 0.47% latency, 87.19 GFLOPS, 192, 768, kernel_size=(1, 1), stride=(1, 1))
+                    (2): GELU(0 = 0% Params, 0 MACs = 0% MACs, 115.39 us = 0.33% latency, 326.12 MFLOPS, approximate='none')
+                    (3): Conv2d(147.65 K = 1.96% Params, 7.23 MMACs = 2.73% MACs, 471.83 us = 1.34% latency, 30.65 GFLOPS, 768, 192, kernel_size=(1, 1), stride=(1, 1))
+                    (4): Dropout(0 = 0% Params, 0 MACs = 0% MACs, 41.96 us = 0.12% latency, 0 FLOPS, p=0.1, inplace=False)
                   )
-                  (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 15.97 us = 0.03% latency, 0 FLOPS)
+                  (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 20.98 us = 0.06% latency, 0 FLOPS)
                 )
               )
               (1): ResidualBlock(
-                399.87 K = 3.86% Params, 19.47 MMACs = 3.75% MACs, 1.92 ms = 3.7% latency, 20.39 GFLOPS
-                (main): MBConv(
-                  399.87 K = 3.86% Params, 19.47 MMACs = 3.75% MACs, 1.82 ms = 3.52% latency, 21.41 GFLOPS
-                  (inverted_conv): ConvLayer(
-                    132.1 K = 1.28% Params, 6.42 MMACs = 1.24% MACs, 406.98 us = 0.79% latency, 31.69 GFLOPS
-                    (conv): Conv2d(132.1 K = 1.28% Params, 6.42 MMACs = 1.24% MACs, 297.55 us = 0.57% latency, 43.34 GFLOPS, 256, 1024, kernel_size=(1, 1), stride=(1, 1), groups=2)
-                    (act): Hardswish(0 = 0% Params, 0 MACs = 0% MACs, 50.54 us = 0.1% latency, 0 FLOPS)
-                  )
-                  (depth_conv): ConvLayer(
-                    5.12 K = 0.05% Params, 200.7 KMACs = 0.04% MACs, 473.02 us = 0.91% latency, 954.68 MFLOPS
+                445.06 K = 5.9% Params, 21.68 MMACs = 8.19% MACs, 1.78 ms = 5.03% latency, 24.49 GFLOPS
+                (main): FusedMBConv(
+                  445.06 K = 5.9% Params, 21.68 MMACs = 8.19% MACs, 1.67 ms = 4.74% latency, 26.01 GFLOPS
+                  (spatial_conv): ConvLayer(
+                    297.22 K = 3.94% Params, 14.45 MMACs = 5.46% MACs, 1.16 ms = 3.3% latency, 24.94 GFLOPS
                     (conv): Sequential(
-                      5.12 K = 0.05% Params, 200.7 KMACs = 0.04% MACs, 370.98 us = 0.72% latency, 1.22 GFLOPS
-                      (0): ZeroPad2d(0 = 0% Params, 0 MACs = 0% MACs, 113.25 us = 0.22% latency, 0 FLOPS, (1, 0, 1, 0))
-                      (1): Conv2d(5.12 K = 0.05% Params, 200.7 KMACs = 0.04% MACs, 195.98 us = 0.38% latency, 2.3 GFLOPS, 1024, 1024, kernel_size=(2, 2), stride=(1, 1), groups=1024)
+                      295.68 K = 3.92% Params, 14.45 MMACs = 5.46% MACs, 932.46 us = 2.64% latency, 31.04 GFLOPS
+                      (0): ZeroPad2d(0 = 0% Params, 0 MACs = 0% MACs, 74.15 us = 0.21% latency, 0 FLOPS, (1, 0, 1, 0))
+                      (1): Conv2d(295.68 K = 3.92% Params, 14.45 MMACs = 5.46% MACs, 790.36 us = 2.24% latency, 36.62 GFLOPS, 192, 768, kernel_size=(2, 2), stride=(1, 1), groups=2)
                     )
-                    (act): Hardswish(0 = 0% Params, 0 MACs = 0% MACs, 45.06 us = 0.09% latency, 0 FLOPS)
+                    (norm): BatchNorm2d(1.54 K = 0.02% Params, 0 MACs = 0% MACs, 85.12 us = 0.24% latency, 884.26 MFLOPS, 768, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                    (act): Hardswish(0 = 0% Params, 0 MACs = 0% MACs, 48.4 us = 0.14% latency, 0 FLOPS)
                   )
                   (point_conv): ConvLayer(
-                    262.66 K = 2.54% Params, 12.85 MMACs = 2.47% MACs, 855.45 us = 1.65% latency, 30.06 GFLOPS
-                    (conv): Conv2d(262.14 K = 2.53% Params, 12.85 MMACs = 2.47% MACs, 710.73 us = 1.37% latency, 36.15 GFLOPS, 1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
-                    (norm): BatchNorm2d(512 = 0% Params, 0 MACs = 0% MACs, 71.76 us = 0.14% latency, 349.59 MFLOPS, 256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                    147.84 K = 1.96% Params, 7.23 MMACs = 2.73% MACs, 440.84 us = 1.25% latency, 32.82 GFLOPS
+                    (conv): Conv2d(147.46 K = 1.96% Params, 7.23 MMACs = 2.73% MACs, 297.78 us = 0.84% latency, 48.53 GFLOPS, 768, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                    (norm): BatchNorm2d(384 = 0.01% Params, 0 MACs = 0% MACs, 69.14 us = 0.2% latency, 272.14 MFLOPS, 192, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
                   )
                 )
-                (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 16.21 us = 0.03% latency, 0 FLOPS)
+                (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 21.22 us = 0.06% latency, 0 FLOPS)
               )
             )
           )
           (2): CPUBoneBlock(
-            1.06 M = 10.23% Params, 52.25 MMACs = 10.05% MACs, 5.58 ms = 10.78% latency, 18.79 GFLOPS
+            816.77 K = 10.83% Params, 40.24 MMACs = 15.2% MACs, 4.45 ms = 12.61% latency, 18.16 GFLOPS
             (total): Sequential(
-              1.06 M = 10.23% Params, 52.25 MMACs = 10.05% MACs, 5.54 ms = 10.71% latency, 18.92 GFLOPS
+              816.77 K = 10.83% Params, 40.24 MMACs = 15.2% MACs, 4.41 ms = 12.49% latency, 18.34 GFLOPS
               (0): Sequential(
-                659.46 K = 6.37% Params, 32.78 MMACs = 6.31% MACs, 3.07 ms = 5.93% latency, 21.44 GFLOPS
+                371.71 K = 4.93% Params, 18.56 MMACs = 7.01% MACs, 2.65 ms = 7.49% latency, 14.11 GFLOPS
                 (0): ResidualBlock(
-                  133.38 K = 1.29% Params, 7.09 MMACs = 1.36% MACs, 1.63 ms = 3.15% latency, 8.75 GFLOPS
+                  75.46 K = 1% Params, 4.11 MMACs = 1.55% MACs, 1.55 ms = 4.39% latency, 5.36 GFLOPS
                   (main): Sequential(
-                    133.38 K = 1.29% Params, 7.09 MMACs = 1.36% MACs, 1.5 ms = 2.89% latency, 9.54 GFLOPS
-                    (0): GroupNorm(512 = 0% Params, 0 MACs = 0% MACs, 69.62 us = 0.13% latency, 900.91 MFLOPS, 1, 256, eps=1e-05, affine=True)
+                    75.46 K = 1% Params, 4.11 MMACs = 1.55% MACs, 1.45 ms = 4.11% latency, 5.72 GFLOPS
+                    (0): GroupNorm(384 = 0.01% Params, 0 MACs = 0% MACs, 66.04 us = 0.19% latency, 712.27 MFLOPS, 1, 192, eps=1e-05, affine=True)
                     (1): ConvAttention(
-                      132.86 K = 1.28% Params, 7.09 MMACs = 1.36% MACs, 1.36 ms = 2.63% latency, 10.43 GFLOPS
+                      75.07 K = 1% Params, 4.11 MMACs = 1.55% MACs, 1.32 ms = 3.74% latency, 6.25 GFLOPS
                       (conv_proj): ConvLayer(
-                        1.54 K = 0.01% Params, 50.18 KMACs = 0.01% MACs, 438.69 us = 0.85% latency, 285.94 MFLOPS
+                        1.15 K = 0.02% Params, 37.63 KMACs = 0.01% MACs, 478.03 us = 1.35% latency, 196.81 MFLOPS
                         (conv): Sequential(
-                          1.02 K = 0.01% Params, 50.18 KMACs = 0.01% MACs, 311.14 us = 0.6% latency, 322.53 MFLOPS
-                          (0): ZeroPad2d(0 = 0% Params, 0 MACs = 0% MACs, 77.25 us = 0.15% latency, 0 FLOPS, (1, 0, 1, 0))
-                          (1): Conv2d(1.02 K = 0.01% Params, 50.18 KMACs = 0.01% MACs, 183.11 us = 0.35% latency, 548.06 MFLOPS, 256, 256, kernel_size=(2, 2), stride=(1, 1), groups=256, bias=False)
+                          768 = 0.01% Params, 37.63 KMACs = 0.01% MACs, 338.08 us = 0.96% latency, 222.62 MFLOPS
+                          (0): ZeroPad2d(0 = 0% Params, 0 MACs = 0% MACs, 80.35 us = 0.23% latency, 0 FLOPS, (1, 0, 1, 0))
+                          (1): Conv2d(768 = 0.01% Params, 37.63 KMACs = 0.01% MACs, 194.07 us = 0.55% latency, 387.81 MFLOPS, 192, 192, kernel_size=(2, 2), stride=(1, 1), groups=192, bias=False)
                         )
-                        (norm): BatchNorm2d(512 = 0% Params, 0 MACs = 0% MACs, 60.8 us = 0.12% latency, 412.65 MFLOPS, 256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                        (norm): BatchNorm2d(384 = 0.01% Params, 0 MACs = 0% MACs, 64.37 us = 0.18% latency, 292.3 MFLOPS, 192, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
                       )
                       (pwise): Sequential(
-                        98.3 K = 0.95% Params, 4.82 MMACs = 0.93% MACs, 220.78 us = 0.43% latency, 43.64 GFLOPS
-                        (0): Conv2d(98.3 K = 0.95% Params, 4.82 MMACs = 0.93% MACs, 186.92 us = 0.36% latency, 51.54 GFLOPS, 256, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                        55.3 K = 0.73% Params, 2.71 MMACs = 1.02% MACs, 213.86 us = 0.61% latency, 25.34 GFLOPS
+                        (0): Conv2d(55.3 K = 0.73% Params, 2.71 MMACs = 1.02% MACs, 170.95 us = 0.48% latency, 31.7 GFLOPS, 192, 288, kernel_size=(1, 1), stride=(1, 1), bias=False)
                       )
-                      (sda): SDALayer(0 = 0% Params, 614.66 KMACs = 0.12% MACs, 192.64 us = 0.37% latency, 6.43 GFLOPS)
-                      (o_proj): Identity(0 = 0% Params, 0 MACs = 0% MACs, 26.7 us = 0.05% latency, 0 FLOPS)
+                      (sda): SDALayer(0 = 0% Params, 460.99 KMACs = 0.17% MACs, 203.85 us = 0.58% latency, 4.56 GFLOPS)
+                      (o_proj): Identity(0 = 0% Params, 0 MACs = 0% MACs, 23.6 us = 0.07% latency, 0 FLOPS)
                       (upsampling): Sequential(
-                        33.02 K = 0.32% Params, 1.61 MMACs = 0.31% MACs, 237.7 us = 0.46% latency, 13.56 GFLOPS
-                        (0): Conv2d(33.02 K = 0.32% Params, 1.61 MMACs = 0.31% MACs, 136.85 us = 0.26% latency, 23.56 GFLOPS, 128, 256, kernel_size=(1, 1), stride=(1, 1))
-                        (1): Identity(0 = 0% Params, 0 MACs = 0% MACs, 25.51 us = 0.05% latency, 0 FLOPS)
+                        18.62 K = 0.25% Params, 903.17 KMACs = 0.34% MACs, 175.24 us = 0.5% latency, 10.36 GFLOPS
+                        (0): Conv2d(18.62 K = 0.25% Params, 903.17 KMACs = 0.34% MACs, 91.08 us = 0.26% latency, 19.94 GFLOPS, 96, 192, kernel_size=(1, 1), stride=(1, 1))
+                        (1): Identity(0 = 0% Params, 0 MACs = 0% MACs, 21.7 us = 0.06% latency, 0 FLOPS)
                       )
                     )
                   )
-                  (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 24.8 us = 0.05% latency, 0 FLOPS)
+                  (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 19.79 us = 0.06% latency, 0 FLOPS)
                 )
                 (1): ResidualBlock(
-                  526.08 K = 5.08% Params, 25.69 MMACs = 4.94% MACs, 1.39 ms = 2.67% latency, 37.22 GFLOPS
+                  296.26 K = 3.93% Params, 14.45 MMACs = 5.46% MACs, 1.03 ms = 2.91% latency, 28.24 GFLOPS
                   (main): Sequential(
-                    526.08 K = 5.08% Params, 25.69 MMACs = 4.94% MACs, 1.29 ms = 2.49% latency, 39.97 GFLOPS
-                    (0): GroupNorm(512 = 0% Params, 0 MACs = 0% MACs, 67.71 us = 0.13% latency, 926.29 MFLOPS, 1, 256, eps=1e-05, affine=True)
-                    (1): Conv2d(263.17 K = 2.54% Params, 12.85 MMACs = 2.47% MACs, 357.87 us = 0.69% latency, 71.93 GFLOPS, 256, 1024, kernel_size=(1, 1), stride=(1, 1))
-                    (2): GELU(0 = 0% Params, 0 MACs = 0% MACs, 80.11 us = 0.15% latency, 626.35 MFLOPS, approximate='none')
-                    (3): Conv2d(262.4 K = 2.53% Params, 12.85 MMACs = 2.47% MACs, 639.2 us = 1.23% latency, 40.21 GFLOPS, 1024, 256, kernel_size=(1, 1), stride=(1, 1))
-                    (4): Dropout(0 = 0% Params, 0 MACs = 0% MACs, 33.86 us = 0.07% latency, 0 FLOPS, p=0.1, inplace=False)
+                    296.26 K = 3.93% Params, 14.45 MMACs = 5.46% MACs, 919.82 us = 2.61% latency, 31.56 GFLOPS
+                    (0): GroupNorm(384 = 0.01% Params, 0 MACs = 0% MACs, 74.39 us = 0.21% latency, 632.37 MFLOPS, 1, 192, eps=1e-05, affine=True)
+                    (1): Conv2d(148.22 K = 1.97% Params, 7.23 MMACs = 2.73% MACs, 164.51 us = 0.47% latency, 88.07 GFLOPS, 192, 768, kernel_size=(1, 1), stride=(1, 1))
+                    (2): GELU(0 = 0% Params, 0 MACs = 0% MACs, 82.49 us = 0.23% latency, 456.19 MFLOPS, approximate='none')
+                    (3): Conv2d(147.65 K = 1.96% Params, 7.23 MMACs = 2.73% MACs, 426.53 us = 1.21% latency, 33.9 GFLOPS, 768, 192, kernel_size=(1, 1), stride=(1, 1))
+                    (4): Dropout(0 = 0% Params, 0 MACs = 0% MACs, 38.39 us = 0.11% latency, 0 FLOPS, p=0.1, inplace=False)
                   )
-                  (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 16.45 us = 0.03% latency, 0 FLOPS)
+                  (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 20.74 us = 0.06% latency, 0 FLOPS)
                 )
               )
               (1): ResidualBlock(
-                399.87 K = 3.86% Params, 19.47 MMACs = 3.75% MACs, 2.42 ms = 4.67% latency, 16.14 GFLOPS
-                (main): MBConv(
-                  399.87 K = 3.86% Params, 19.47 MMACs = 3.75% MACs, 2.31 ms = 4.46% latency, 16.92 GFLOPS
-                  (inverted_conv): ConvLayer(
-                    132.1 K = 1.28% Params, 6.42 MMACs = 1.24% MACs, 475.41 us = 0.92% latency, 27.12 GFLOPS
-                    (conv): Conv2d(132.1 K = 1.28% Params, 6.42 MMACs = 1.24% MACs, 292.54 us = 0.56% latency, 44.08 GFLOPS, 256, 1024, kernel_size=(1, 1), stride=(1, 1), groups=2)
-                    (act): Hardswish(0 = 0% Params, 0 MACs = 0% MACs, 98.23 us = 0.19% latency, 0 FLOPS)
-                  )
-                  (depth_conv): ConvLayer(
-                    5.12 K = 0.05% Params, 200.7 KMACs = 0.04% MACs, 743.15 us = 1.44% latency, 607.66 MFLOPS
+                445.06 K = 5.9% Params, 21.68 MMACs = 8.19% MACs, 1.7 ms = 4.81% latency, 25.61 GFLOPS
+                (main): FusedMBConv(
+                  445.06 K = 5.9% Params, 21.68 MMACs = 8.19% MACs, 1.59 ms = 4.51% latency, 27.3 GFLOPS
+                  (spatial_conv): ConvLayer(
+                    297.22 K = 3.94% Params, 14.45 MMACs = 5.46% MACs, 1.09 ms = 3.1% latency, 26.52 GFLOPS
                     (conv): Sequential(
-                      5.12 K = 0.05% Params, 200.7 KMACs = 0.04% MACs, 567.67 us = 1.1% latency, 795.5 MFLOPS
-                      (0): ZeroPad2d(0 = 0% Params, 0 MACs = 0% MACs, 139.71 us = 0.27% latency, 0 FLOPS, (1, 0, 1, 0))
-                      (1): Conv2d(5.12 K = 0.05% Params, 200.7 KMACs = 0.04% MACs, 332.59 us = 0.64% latency, 1.36 GFLOPS, 1024, 1024, kernel_size=(2, 2), stride=(1, 1), groups=1024)
+                      295.68 K = 3.92% Params, 14.45 MMACs = 5.46% MACs, 859.74 us = 2.44% latency, 33.66 GFLOPS
+                      (0): ZeroPad2d(0 = 0% Params, 0 MACs = 0% MACs, 71.53 us = 0.2% latency, 0 FLOPS, (1, 0, 1, 0))
+                      (1): Conv2d(295.68 K = 3.92% Params, 14.45 MMACs = 5.46% MACs, 721.69 us = 2.04% latency, 40.1 GFLOPS, 192, 768, kernel_size=(2, 2), stride=(1, 1), groups=2)
                     )
-                    (act): Hardswish(0 = 0% Params, 0 MACs = 0% MACs, 77.49 us = 0.15% latency, 0 FLOPS)
+                    (norm): BatchNorm2d(1.54 K = 0.02% Params, 0 MACs = 0% MACs, 87.98 us = 0.25% latency, 855.5 MFLOPS, 768, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                    (act): Hardswish(0 = 0% Params, 0 MACs = 0% MACs, 47.92 us = 0.14% latency, 0 FLOPS)
                   )
                   (point_conv): ConvLayer(
-                    262.66 K = 2.54% Params, 12.85 MMACs = 2.47% MACs, 978.71 us = 1.89% latency, 26.27 GFLOPS
-                    (conv): Conv2d(262.14 K = 2.53% Params, 12.85 MMACs = 2.47% MACs, 774.15 us = 1.49% latency, 33.19 GFLOPS, 1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
-                    (norm): BatchNorm2d(512 = 0% Params, 0 MACs = 0% MACs, 99.42 us = 0.19% latency, 252.34 MFLOPS, 256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                    147.84 K = 1.96% Params, 7.23 MMACs = 2.73% MACs, 429.39 us = 1.22% latency, 33.7 GFLOPS
+                    (conv): Conv2d(147.46 K = 1.96% Params, 7.23 MMACs = 2.73% MACs, 287.29 us = 0.81% latency, 50.3 GFLOPS, 768, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                    (norm): BatchNorm2d(384 = 0.01% Params, 0 MACs = 0% MACs, 68.43 us = 0.19% latency, 274.98 MFLOPS, 192, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
                   )
                 )
-                (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 17.64 us = 0.03% latency, 0 FLOPS)
+                (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 20.98 us = 0.06% latency, 0 FLOPS)
               )
             )
           )
           (3): CPUBoneBlock(
-            1.06 M = 10.23% Params, 52.25 MMACs = 10.05% MACs, 5.47 ms = 10.56% latency, 19.18 GFLOPS
+            816.77 K = 10.83% Params, 40.24 MMACs = 15.2% MACs, 4.32 ms = 12.23% latency, 18.73 GFLOPS
             (total): Sequential(
-              1.06 M = 10.23% Params, 52.25 MMACs = 10.05% MACs, 5.42 ms = 10.46% latency, 19.37 GFLOPS
+              816.77 K = 10.83% Params, 40.24 MMACs = 15.2% MACs, 4.27 ms = 12.1% latency, 18.92 GFLOPS
               (0): Sequential(
-                659.46 K = 6.37% Params, 32.78 MMACs = 6.31% MACs, 3.29 ms = 6.36% latency, 19.99 GFLOPS
+                371.71 K = 4.93% Params, 18.56 MMACs = 7.01% MACs, 2.58 ms = 7.31% latency, 14.48 GFLOPS
                 (0): ResidualBlock(
-                  133.38 K = 1.29% Params, 7.09 MMACs = 1.36% MACs, 1.59 ms = 3.07% latency, 8.98 GFLOPS
+                  75.46 K = 1% Params, 4.11 MMACs = 1.55% MACs, 1.52 ms = 4.3% latency, 5.47 GFLOPS
                   (main): Sequential(
-                    133.38 K = 1.29% Params, 7.09 MMACs = 1.36% MACs, 1.45 ms = 2.81% latency, 9.82 GFLOPS
-                    (0): GroupNorm(512 = 0% Params, 0 MACs = 0% MACs, 71.05 us = 0.14% latency, 882.77 MFLOPS, 1, 256, eps=1e-05, affine=True)
+                    75.46 K = 1% Params, 4.11 MMACs = 1.55% MACs, 1.41 ms = 3.99% latency, 5.89 GFLOPS
+                    (0): GroupNorm(384 = 0.01% Params, 0 MACs = 0% MACs, 65.57 us = 0.19% latency, 717.45 MFLOPS, 1, 192, eps=1e-05, affine=True)
                     (1): ConvAttention(
-                      132.86 K = 1.28% Params, 7.09 MMACs = 1.36% MACs, 1.31 ms = 2.54% latency, 10.82 GFLOPS
+                      75.07 K = 1% Params, 4.11 MMACs = 1.55% MACs, 1.28 ms = 3.62% latency, 6.45 GFLOPS
                       (conv_proj): ConvLayer(
-                        1.54 K = 0.01% Params, 50.18 KMACs = 0.01% MACs, 416.52 us = 0.8% latency, 301.16 MFLOPS
+                        1.15 K = 0.02% Params, 37.63 KMACs = 0.01% MACs, 477.31 us = 1.35% latency, 197.1 MFLOPS
                         (conv): Sequential(
-                          1.02 K = 0.01% Params, 50.18 KMACs = 0.01% MACs, 300.88 us = 0.58% latency, 333.52 MFLOPS
-                          (0): ZeroPad2d(0 = 0% Params, 0 MACs = 0% MACs, 67.95 us = 0.13% latency, 0 FLOPS, (1, 0, 1, 0))
-                          (1): Conv2d(1.02 K = 0.01% Params, 50.18 KMACs = 0.01% MACs, 182.39 us = 0.35% latency, 550.2 MFLOPS, 256, 256, kernel_size=(2, 2), stride=(1, 1), groups=256, bias=False)
+                          768 = 0.01% Params, 37.63 KMACs = 0.01% MACs, 346.9 us = 0.98% latency, 216.96 MFLOPS
+                          (0): ZeroPad2d(0 = 0% Params, 0 MACs = 0% MACs, 85.35 us = 0.24% latency, 0 FLOPS, (1, 0, 1, 0))
+                          (1): Conv2d(768 = 0.01% Params, 37.63 KMACs = 0.01% MACs, 198.6 us = 0.56% latency, 378.97 MFLOPS, 192, 192, kernel_size=(2, 2), stride=(1, 1), groups=192, bias=False)
                         )
-                        (norm): BatchNorm2d(512 = 0% Params, 0 MACs = 0% MACs, 60.56 us = 0.12% latency, 414.28 MFLOPS, 256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                        (norm): BatchNorm2d(384 = 0.01% Params, 0 MACs = 0% MACs, 62.47 us = 0.18% latency, 301.22 MFLOPS, 192, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
                       )
                       (pwise): Sequential(
-                        98.3 K = 0.95% Params, 4.82 MMACs = 0.93% MACs, 229.84 us = 0.44% latency, 41.92 GFLOPS
-                        (0): Conv2d(98.3 K = 0.95% Params, 4.82 MMACs = 0.93% MACs, 196.46 us = 0.38% latency, 49.04 GFLOPS, 256, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                        55.3 K = 0.73% Params, 2.71 MMACs = 1.02% MACs, 158.07 us = 0.45% latency, 34.28 GFLOPS
+                        (0): Conv2d(55.3 K = 0.73% Params, 2.71 MMACs = 1.02% MACs, 115.87 us = 0.33% latency, 46.77 GFLOPS, 192, 288, kernel_size=(1, 1), stride=(1, 1), bias=False)
                       )
-                      (sda): SDALayer(0 = 0% Params, 614.66 KMACs = 0.12% MACs, 202.42 us = 0.39% latency, 6.12 GFLOPS)
-                      (o_proj): Identity(0 = 0% Params, 0 MACs = 0% MACs, 19.07 us = 0.04% latency, 0 FLOPS)
+                      (sda): SDALayer(0 = 0% Params, 460.99 KMACs = 0.17% MACs, 197.41 us = 0.56% latency, 4.71 GFLOPS)
+                      (o_proj): Identity(0 = 0% Params, 0 MACs = 0% MACs, 31.95 us = 0.09% latency, 0 FLOPS)
                       (upsampling): Sequential(
-                        33.02 K = 0.32% Params, 1.61 MMACs = 0.31% MACs, 192.88 us = 0.37% latency, 16.71 GFLOPS
-                        (0): Conv2d(33.02 K = 0.32% Params, 1.61 MMACs = 0.31% MACs, 100.85 us = 0.19% latency, 31.97 GFLOPS, 128, 256, kernel_size=(1, 1), stride=(1, 1))
-                        (1): Identity(0 = 0% Params, 0 MACs = 0% MACs, 30.76 us = 0.06% latency, 0 FLOPS)
+                        18.62 K = 0.25% Params, 903.17 KMACs = 0.34% MACs, 181.44 us = 0.51% latency, 10.01 GFLOPS
+                        (0): Conv2d(18.62 K = 0.25% Params, 903.17 KMACs = 0.34% MACs, 96.32 us = 0.27% latency, 18.85 GFLOPS, 96, 192, kernel_size=(1, 1), stride=(1, 1))
+                        (1): Identity(0 = 0% Params, 0 MACs = 0% MACs, 21.7 us = 0.06% latency, 0 FLOPS)
                       )
                     )
                   )
-                  (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 23.84 us = 0.05% latency, 0 FLOPS)
+                  (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 20.5 us = 0.06% latency, 0 FLOPS)
                 )
                 (1): ResidualBlock(
-                  526.08 K = 5.08% Params, 25.69 MMACs = 4.94% MACs, 1.64 ms = 3.18% latency, 31.34 GFLOPS
+                  296.26 K = 3.93% Params, 14.45 MMACs = 5.46% MACs, 1 ms = 2.84% latency, 29 GFLOPS
                   (main): Sequential(
-                    526.08 K = 5.08% Params, 25.69 MMACs = 4.94% MACs, 1.54 ms = 2.96% latency, 33.58 GFLOPS
-                    (0): GroupNorm(512 = 0% Params, 0 MACs = 0% MACs, 107.77 us = 0.21% latency, 582.01 MFLOPS, 1, 256, eps=1e-05, affine=True)
-                    (1): Conv2d(263.17 K = 2.54% Params, 12.85 MMACs = 2.47% MACs, 433.68 us = 0.84% latency, 59.35 GFLOPS, 256, 1024, kernel_size=(1, 1), stride=(1, 1))
-                    (2): GELU(0 = 0% Params, 0 MACs = 0% MACs, 114.68 us = 0.22% latency, 437.53 MFLOPS, approximate='none')
-                    (3): Conv2d(262.4 K = 2.53% Params, 12.85 MMACs = 2.47% MACs, 662.57 us = 1.28% latency, 38.79 GFLOPS, 1024, 256, kernel_size=(1, 1), stride=(1, 1))
-                    (4): Dropout(0 = 0% Params, 0 MACs = 0% MACs, 34.57 us = 0.07% latency, 0 FLOPS, p=0.1, inplace=False)
+                    296.26 K = 3.93% Params, 14.45 MMACs = 5.46% MACs, 894.07 us = 2.53% latency, 32.47 GFLOPS
+                    (0): GroupNorm(384 = 0.01% Params, 0 MACs = 0% MACs, 63.42 us = 0.18% latency, 741.73 MFLOPS, 1, 192, eps=1e-05, affine=True)
+                    (1): Conv2d(148.22 K = 1.97% Params, 7.23 MMACs = 2.73% MACs, 159.74 us = 0.45% latency, 90.7 GFLOPS, 192, 768, kernel_size=(1, 1), stride=(1, 1))
+                    (2): GELU(0 = 0% Params, 0 MACs = 0% MACs, 81.78 us = 0.23% latency, 460.18 MFLOPS, approximate='none')
+                    (3): Conv2d(147.65 K = 1.96% Params, 7.23 MMACs = 2.73% MACs, 416.99 us = 1.18% latency, 34.68 GFLOPS, 768, 192, kernel_size=(1, 1), stride=(1, 1))
+                    (4): Dropout(0 = 0% Params, 0 MACs = 0% MACs, 38.39 us = 0.11% latency, 0 FLOPS, p=0.1, inplace=False)
                   )
-                  (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 15.97 us = 0.03% latency, 0 FLOPS)
+                  (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 20.98 us = 0.06% latency, 0 FLOPS)
                 )
               )
               (1): ResidualBlock(
-                399.87 K = 3.86% Params, 19.47 MMACs = 3.75% MACs, 2.05 ms = 3.97% latency, 19.02 GFLOPS
-                (main): MBConv(
-                  399.87 K = 3.86% Params, 19.47 MMACs = 3.75% MACs, 1.91 ms = 3.69% latency, 20.42 GFLOPS
-                  (inverted_conv): ConvLayer(
-                    132.1 K = 1.28% Params, 6.42 MMACs = 1.24% MACs, 442.74 us = 0.85% latency, 29.13 GFLOPS
-                    (conv): Conv2d(132.1 K = 1.28% Params, 6.42 MMACs = 1.24% MACs, 332.83 us = 0.64% latency, 38.74 GFLOPS, 256, 1024, kernel_size=(1, 1), stride=(1, 1), groups=2)
-                    (act): Hardswish(0 = 0% Params, 0 MACs = 0% MACs, 50.78 us = 0.1% latency, 0 FLOPS)
-                  )
-                  (depth_conv): ConvLayer(
-                    5.12 K = 0.05% Params, 200.7 KMACs = 0.04% MACs, 544.31 us = 1.05% latency, 829.65 MFLOPS
+                445.06 K = 5.9% Params, 21.68 MMACs = 8.19% MACs, 1.63 ms = 4.61% latency, 26.7 GFLOPS
+                (main): FusedMBConv(
+                  445.06 K = 5.9% Params, 21.68 MMACs = 8.19% MACs, 1.51 ms = 4.29% latency, 28.71 GFLOPS
+                  (spatial_conv): ConvLayer(
+                    297.22 K = 3.94% Params, 14.45 MMACs = 5.46% MACs, 997.78 us = 2.83% latency, 29.08 GFLOPS
                     (conv): Sequential(
-                      5.12 K = 0.05% Params, 200.7 KMACs = 0.04% MACs, 416.04 us = 0.8% latency, 1.09 GFLOPS
-                      (0): ZeroPad2d(0 = 0% Params, 0 MACs = 0% MACs, 114.44 us = 0.22% latency, 0 FLOPS, (1, 0, 1, 0))
-                      (1): Conv2d(5.12 K = 0.05% Params, 200.7 KMACs = 0.04% MACs, 194.31 us = 0.38% latency, 2.32 GFLOPS, 1024, 1024, kernel_size=(2, 2), stride=(1, 1), groups=1024)
+                      295.68 K = 3.92% Params, 14.45 MMACs = 5.46% MACs, 769.14 us = 2.18% latency, 37.63 GFLOPS
+                      (0): ZeroPad2d(0 = 0% Params, 0 MACs = 0% MACs, 68.9 us = 0.2% latency, 0 FLOPS, (1, 0, 1, 0))
+                      (1): Conv2d(295.68 K = 3.92% Params, 14.45 MMACs = 5.46% MACs, 633 us = 1.79% latency, 45.72 GFLOPS, 192, 768, kernel_size=(2, 2), stride=(1, 1), groups=2)
                     )
-                    (act): Hardswish(0 = 0% Params, 0 MACs = 0% MACs, 57.7 us = 0.11% latency, 0 FLOPS)
+                    (norm): BatchNorm2d(1.54 K = 0.02% Params, 0 MACs = 0% MACs, 82.49 us = 0.23% latency, 912.37 MFLOPS, 768, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                    (act): Hardswish(0 = 0% Params, 0 MACs = 0% MACs, 48.16 us = 0.14% latency, 0 FLOPS)
                   )
                   (point_conv): ConvLayer(
-                    262.66 K = 2.54% Params, 12.85 MMACs = 2.47% MACs, 838.04 us = 1.62% latency, 30.68 GFLOPS
-                    (conv): Conv2d(262.14 K = 2.53% Params, 12.85 MMACs = 2.47% MACs, 627.04 us = 1.21% latency, 40.97 GFLOPS, 1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
-                    (norm): BatchNorm2d(512 = 0% Params, 0 MACs = 0% MACs, 116.59 us = 0.23% latency, 215.19 MFLOPS, 256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                    147.84 K = 1.96% Params, 7.23 MMACs = 2.73% MACs, 450.37 us = 1.28% latency, 32.13 GFLOPS
+                    (conv): Conv2d(147.46 K = 1.96% Params, 7.23 MMACs = 2.73% MACs, 306.61 us = 0.87% latency, 47.13 GFLOPS, 768, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                    (norm): BatchNorm2d(384 = 0.01% Params, 0 MACs = 0% MACs, 71.53 us = 0.2% latency, 263.07 MFLOPS, 192, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
                   )
                 )
-                (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 33.14 us = 0.06% latency, 0 FLOPS)
-              )
-            )
-          )
-          (4): CPUBoneBlock(
-            1.06 M = 10.23% Params, 52.25 MMACs = 10.05% MACs, 4.81 ms = 9.28% latency, 21.83 GFLOPS
-            (total): Sequential(
-              1.06 M = 10.23% Params, 52.25 MMACs = 10.05% MACs, 4.76 ms = 9.19% latency, 22.05 GFLOPS
-              (0): Sequential(
-                659.46 K = 6.37% Params, 32.78 MMACs = 6.31% MACs, 2.97 ms = 5.73% latency, 22.2 GFLOPS
-                (0): ResidualBlock(
-                  133.38 K = 1.29% Params, 7.09 MMACs = 1.36% MACs, 1.6 ms = 3.09% latency, 8.93 GFLOPS
-                  (main): Sequential(
-                    133.38 K = 1.29% Params, 7.09 MMACs = 1.36% MACs, 1.49 ms = 2.88% latency, 9.59 GFLOPS
-                    (0): GroupNorm(512 = 0% Params, 0 MACs = 0% MACs, 97.27 us = 0.19% latency, 644.77 MFLOPS, 1, 256, eps=1e-05, affine=True)
-                    (1): ConvAttention(
-                      132.86 K = 1.28% Params, 7.09 MMACs = 1.36% MACs, 1.32 ms = 2.55% latency, 10.78 GFLOPS
-                      (conv_proj): ConvLayer(
-                        1.54 K = 0.01% Params, 50.18 KMACs = 0.01% MACs, 483.27 us = 0.93% latency, 259.56 MFLOPS
-                        (conv): Sequential(
-                          1.02 K = 0.01% Params, 50.18 KMACs = 0.01% MACs, 349.04 us = 0.67% latency, 287.5 MFLOPS
-                          (0): ZeroPad2d(0 = 0% Params, 0 MACs = 0% MACs, 98.71 us = 0.19% latency, 0 FLOPS, (1, 0, 1, 0))
-                          (1): Conv2d(1.02 K = 0.01% Params, 50.18 KMACs = 0.01% MACs, 183.58 us = 0.35% latency, 546.63 MFLOPS, 256, 256, kernel_size=(2, 2), stride=(1, 1), groups=256, bias=False)
-                        )
-                        (norm): BatchNorm2d(512 = 0% Params, 0 MACs = 0% MACs, 66.04 us = 0.13% latency, 379.88 MFLOPS, 256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-                      )
-                      (pwise): Sequential(
-                        98.3 K = 0.95% Params, 4.82 MMACs = 0.93% MACs, 231.5 us = 0.45% latency, 41.61 GFLOPS
-                        (0): Conv2d(98.3 K = 0.95% Params, 4.82 MMACs = 0.93% MACs, 197.89 us = 0.38% latency, 48.68 GFLOPS, 256, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
-                      )
-                      (sda): SDALayer(0 = 0% Params, 614.66 KMACs = 0.12% MACs, 189.3 us = 0.37% latency, 6.54 GFLOPS)
-                      (o_proj): Identity(0 = 0% Params, 0 MACs = 0% MACs, 18.84 us = 0.04% latency, 0 FLOPS)
-                      (upsampling): Sequential(
-                        33.02 K = 0.32% Params, 1.61 MMACs = 0.31% MACs, 180.01 us = 0.35% latency, 17.91 GFLOPS
-                        (0): Conv2d(33.02 K = 0.32% Params, 1.61 MMACs = 0.31% MACs, 113.96 us = 0.22% latency, 28.29 GFLOPS, 128, 256, kernel_size=(1, 1), stride=(1, 1))
-                        (1): Identity(0 = 0% Params, 0 MACs = 0% MACs, 16.93 us = 0.03% latency, 0 FLOPS)
-                      )
-                    )
-                  )
-                  (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 15.74 us = 0.03% latency, 0 FLOPS)
-                )
-                (1): ResidualBlock(
-                  526.08 K = 5.08% Params, 25.69 MMACs = 4.94% MACs, 1.3 ms = 2.52% latency, 39.55 GFLOPS
-                  (main): Sequential(
-                    526.08 K = 5.08% Params, 25.69 MMACs = 4.94% MACs, 1.21 ms = 2.34% latency, 42.53 GFLOPS
-                    (0): GroupNorm(512 = 0% Params, 0 MACs = 0% MACs, 69.38 us = 0.13% latency, 904.01 MFLOPS, 1, 256, eps=1e-05, affine=True)
-                    (1): Conv2d(263.17 K = 2.54% Params, 12.85 MMACs = 2.47% MACs, 352.14 us = 0.68% latency, 73.1 GFLOPS, 256, 1024, kernel_size=(1, 1), stride=(1, 1))
-                    (2): GELU(0 = 0% Params, 0 MACs = 0% MACs, 77.96 us = 0.15% latency, 643.59 MFLOPS, approximate='none')
-                    (3): Conv2d(262.4 K = 2.53% Params, 12.85 MMACs = 2.47% MACs, 572.2 us = 1.1% latency, 44.92 GFLOPS, 1024, 256, kernel_size=(1, 1), stride=(1, 1))
-                    (4): Dropout(0 = 0% Params, 0 MACs = 0% MACs, 32.9 us = 0.06% latency, 0 FLOPS, p=0.1, inplace=False)
-                  )
-                  (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 15.97 us = 0.03% latency, 0 FLOPS)
-                )
-              )
-              (1): ResidualBlock(
-                399.87 K = 3.86% Params, 19.47 MMACs = 3.75% MACs, 1.73 ms = 3.34% latency, 22.6 GFLOPS
-                (main): MBConv(
-                  399.87 K = 3.86% Params, 19.47 MMACs = 3.75% MACs, 1.64 ms = 3.16% latency, 23.86 GFLOPS
-                  (inverted_conv): ConvLayer(
-                    132.1 K = 1.28% Params, 6.42 MMACs = 1.24% MACs, 404.36 us = 0.78% latency, 31.89 GFLOPS
-                    (conv): Conv2d(132.1 K = 1.28% Params, 6.42 MMACs = 1.24% MACs, 278 us = 0.54% latency, 46.39 GFLOPS, 256, 1024, kernel_size=(1, 1), stride=(1, 1), groups=2)
-                    (act): Hardswish(0 = 0% Params, 0 MACs = 0% MACs, 66.28 us = 0.13% latency, 0 FLOPS)
-                  )
-                  (depth_conv): ConvLayer(
-                    5.12 K = 0.05% Params, 200.7 KMACs = 0.04% MACs, 449.42 us = 0.87% latency, 1 GFLOPS
-                    (conv): Sequential(
-                      5.12 K = 0.05% Params, 200.7 KMACs = 0.04% MACs, 350.95 us = 0.68% latency, 1.29 GFLOPS
-                      (0): ZeroPad2d(0 = 0% Params, 0 MACs = 0% MACs, 103 us = 0.2% latency, 0 FLOPS, (1, 0, 1, 0))
-                      (1): Conv2d(5.12 K = 0.05% Params, 200.7 KMACs = 0.04% MACs, 192.64 us = 0.37% latency, 2.34 GFLOPS, 1024, 1024, kernel_size=(2, 2), stride=(1, 1), groups=1024)
-                    )
-                    (act): Hardswish(0 = 0% Params, 0 MACs = 0% MACs, 43.39 us = 0.08% latency, 0 FLOPS)
-                  )
-                  (point_conv): ConvLayer(
-                    262.66 K = 2.54% Params, 12.85 MMACs = 2.47% MACs, 712.16 us = 1.38% latency, 36.11 GFLOPS
-                    (conv): Conv2d(262.14 K = 2.53% Params, 12.85 MMACs = 2.47% MACs, 579.12 us = 1.12% latency, 44.36 GFLOPS, 1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
-                    (norm): BatchNorm2d(512 = 0% Params, 0 MACs = 0% MACs, 73.19 us = 0.14% latency, 342.76 MFLOPS, 256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-                  )
-                )
-                (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 16.45 us = 0.03% latency, 0 FLOPS)
+                (shortcut): IdentityLayer(0 = 0% Params, 0 MACs = 0% MACs, 28.61 us = 0.08% latency, 0 FLOPS)
               )
             )
           )
@@ -708,24 +548,24 @@ CPUBoneCls(
     )
   )
   (head): ClsHead(
-    4.46 M = 43.04% Params, 23.33 MMACs = 4.49% MACs, 2.57 ms = 4.96% latency, 18.24 GFLOPS
+    4.36 M = 57.81% Params, 18.51 MMACs = 6.99% MACs, 2.39 ms = 6.77% latency, 15.58 GFLOPS
     (op_list): ModuleList(
       (0): ConvLayer(
-        396.29 K = 3.83% Params, 19.27 MMACs = 3.71% MACs, 717.16 us = 1.38% latency, 53.94 GFLOPS
-        (conv): Conv2d(393.22 K = 3.8% Params, 19.27 MMACs = 3.71% MACs, 502.35 us = 0.97% latency, 76.71 GFLOPS, 256, 1536, kernel_size=(1, 1), stride=(1, 1), bias=False)
-        (norm): BatchNorm2d(3.07 K = 0.03% Params, 0 MACs = 0% MACs, 82.02 us = 0.16% latency, 1.84 GFLOPS, 1536, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-        (act): Hardswish(0 = 0% Params, 0 MACs = 0% MACs, 44.58 us = 0.09% latency, 0 FLOPS)
+        297.98 K = 3.95% Params, 14.45 MMACs = 5.46% MACs, 544.55 us = 1.54% latency, 53.35 GFLOPS
+        (conv): Conv2d(294.91 K = 3.91% Params, 14.45 MMACs = 5.46% MACs, 247.72 us = 0.7% latency, 116.67 GFLOPS, 192, 1536, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (norm): BatchNorm2d(3.07 K = 0.04% Params, 0 MACs = 0% MACs, 87.02 us = 0.25% latency, 1.73 GFLOPS, 1536, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (act): Hardswish(0 = 0% Params, 0 MACs = 0% MACs, 110.86 us = 0.31% latency, 0 FLOPS)
       )
-      (1): AdaptiveAvgPool2d(0 = 0% Params, 0 MACs = 0% MACs, 96.56 us = 0.19% latency, 779.46 MFLOPS, output_size=1)
+      (1): AdaptiveAvgPool2d(0 = 0% Params, 0 MACs = 0% MACs, 110.39 us = 0.31% latency, 681.81 MFLOPS, output_size=1)
       (2): LinearLayer(
-        2.46 M = 23.76% Params, 2.46 MMACs = 0.47% MACs, 1.01 ms = 1.94% latency, 4.89 GFLOPS
-        (linear): Linear(2.46 M = 23.73% Params, 2.46 MMACs = 0.47% MACs, 821.11 us = 1.59% latency, 5.99 GFLOPS, in_features=1536, out_features=1600, bias=False)
-        (norm): LayerNorm(3.2 K = 0.03% Params, 0 MACs = 0% MACs, 60.32 us = 0.12% latency, 132.63 MFLOPS, (1600,), eps=1e-05, elementwise_affine=True)
-        (act): Hardswish(0 = 0% Params, 0 MACs = 0% MACs, 29.09 us = 0.06% latency, 0 FLOPS)
+        2.46 M = 32.63% Params, 2.46 MMACs = 0.93% MACs, 988.48 us = 2.8% latency, 4.98 GFLOPS
+        (linear): Linear(2.46 M = 32.59% Params, 2.46 MMACs = 0.93% MACs, 770.09 us = 2.18% latency, 6.38 GFLOPS, in_features=1536, out_features=1600, bias=False)
+        (norm): LayerNorm(3.2 K = 0.04% Params, 0 MACs = 0% MACs, 65.09 us = 0.18% latency, 122.91 MFLOPS, (1600,), eps=1e-05, elementwise_affine=True)
+        (act): Hardswish(0 = 0% Params, 0 MACs = 0% MACs, 34.81 us = 0.1% latency, 0 FLOPS)
       )
       (3): LinearLayer(
-        1.6 M = 15.46% Params, 1.6 MMACs = 0.31% MACs, 619.65 us = 1.2% latency, 5.16 GFLOPS
-        (linear): Linear(1.6 M = 15.46% Params, 1.6 MMACs = 0.31% MACs, 550.27 us = 1.06% latency, 5.82 GFLOPS, in_features=1600, out_features=1000, bias=True)
+        1.6 M = 21.23% Params, 1.6 MMACs = 0.6% MACs, 620.84 us = 1.76% latency, 5.15 GFLOPS
+        (linear): Linear(1.6 M = 21.23% Params, 1.6 MMACs = 0.6% MACs, 569.34 us = 1.61% latency, 5.62 GFLOPS, in_features=1600, out_features=1000, bias=True)
       )
     )
   )

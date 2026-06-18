@@ -606,18 +606,3 @@ if __name__ == "__main__":
     main()
 
 #  python eval_cls_model.py b1_testing10 --gpu 0  --batch_size 20 --image_size 224 --testrun --other custom1 --cpu
-
-"""
-
-CUDA_VISIBLE_DEVICES=7 torchrun --nnodes 1 --nproc_per_node=1  --rdzv-endpoint localhost:29405 train_cls_model.py configs/cls/imagenet/b1_grouping_FullFusedv2_smkern.yaml      --data_provider.image_size "[128,160,192,224]"       --run_config.eval_image_size "[224]"     --path .exp/cls/imagenet/b1_grouping_FullFusedv2_smkern/ 
-
-
-CUDA_VISIBLE_DEVICES=6,7 torchrun --nnodes 1 --nproc_per_node=2  --rdzv-endpoint localhost:29407 train_cls_model.py configs/cls/imagenet/b3_grouping_smallkernel.yaml      --data_provider.image_size "[128,160,192,224]"       --run_config.eval_image_size "[224]"     --path .exp/cls/imagenet/b3_grouping_smallkernel/  
-
-
-CUDA_VISIBLE_DEVICES=2,3,4,5 torchrun --nnodes 1 --nproc_per_node=4  --rdzv-endpoint localhost:29403 train_cls_model.py configs/cls/imagenet/b15_grouping_smallkernel.yaml      --data_provider.image_size "[128,160,192,224]"       --run_config.eval_image_size "[224]"     --path .exp/cls/imagenet/b15_grouping_smallkernel/ 
-
-
-CUDA_VISIBLE_DEVICES=3,2,4,5 torchrun --nnodes 1 --nproc_per_node=4  --rdzv-endpoint localhost:29411 train_cls_model.py configs/cls/imagenet/s0.yaml      --data_provider.image_size "[128,160,192,224]"       --run_config.eval_image_size "[224]"     --path .exp/cls/imagenet/s0/ 
-
-"""
