@@ -2,14 +2,13 @@ data_provider:
   rrc_config:
     test_crop_ratio: 0.95
   n_worker: 8
-  base_batch_size: 85
+  base_batch_size: 128 #128
   ## Added regularization!
+  total_batch_size: 1024
   data_aug:
-  - name: randaug
+    name: randaug
     n: 2
     m: 6
-  - name: erase # added
-    p: 0.2
 
 net_config:
   name: b2
@@ -23,34 +22,30 @@ net_config:
   bigit: True
   smallv2: True 
   middlev1: True
+  middlev2: True
   bighead: True
   model_mult: 1.0
 
-  
+
   head_dim_mul: False
   actit: False
-  
+
 
 run_config:
   n_epochs: 300
-  base_lr: 0.00016666666  #0.000375 #0.000166 # 0.000113 (if like L1) # 0.00025 
-  bsizemult: 2
+  base_lr: 0.000125 # 0.00025 
+  bsizemult: 1
+  total_lr: 0.002
   # eval_image_size:
   ## REGULARIZATION
   mixup_config:
     op:
     - - mixup
-      - 0.2 #0.3
+      - 0.3
       - 1.0
     - - cutmix
-      - 0.2 #0.3
+      - 0.3
       - 1.0
-    mesa: #added
-      thresh: 0.25
-      ratio: 2.0
 
 backbone_drop:
-  name: droppath
   drop_prob: 0.1
-  linear_decay: True #added
-  skip: 1 # added

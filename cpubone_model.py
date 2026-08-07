@@ -84,11 +84,16 @@ def setup_exp_config(config_path: str, recursive=True, opt_args: dict or None = 
     return exp_config
 
 
-def load_state_dict_from_file(file: str, only_state_dict=True) -> dict[str, torch.Tensor]:
+def load_state_dict_from_file(file: str, only_state_dict=True, use_ema=True) -> dict[str, torch.Tensor]:
     # file = os.path.realpath(os.path.expanduser(file))
     checkpoint = torch.load(file, map_location="cpu")
     if "epoch" in checkpoint:
         print("checkpoint from epoch %d and its best validation result is %.3f" % (checkpoint["epoch"],checkpoint["best_val"]))
+    if use_ema and only_state_dict and "ema" in checkpoint and isinstance(checkpoint["ema"], dict) and checkpoint["ema"]:
+        # ema dict is keyed by decay value, e.g. {0.9998: OrderedDict(state)}
+        ema_sd = next(iter(checkpoint["ema"].values()))
+        print("Using EMA weights")
+        return ema_sd
     if only_state_dict and "state_dict" in checkpoint:
         checkpoint = checkpoint["state_dict"]
     return checkpoint
@@ -509,6 +514,7 @@ class CPUBoneBlock(nn.Module):
         mlpexpans=4,
         smallkernel=False,
         lose_transpose=False,
+        full_norm=False,
     ):
         super(CPUBoneBlock, self).__init__()
 
@@ -534,6 +540,8 @@ class CPUBoneBlock(nn.Module):
         )
         context_module = nn.Sequential(context_module, ResidualBlock(mlp, IdentityLayer()))
 
+        mbconv_norm = (norm, norm, norm) if full_norm else (None, None, norm)
+
         if fuseconv and in_channels < 256:
             local_module = FusedMBConv(
                 in_channels=in_channels,
@@ -553,7 +561,7 @@ class CPUBoneBlock(nn.Module):
                 grouping=grouping,
                 use_bias=(True, True, False),
                 kernel_size=2 if smallkernel else 3,
-                norm=(None, None, norm),
+                norm=mbconv_norm,
                 act_func=(act_func, act_func, None),
             )
 
@@ -630,6 +638,7 @@ class CPUBoneBackbone(nn.Module):
         smallk_only_lasts=False,
         lose_transpose=False,
         just_unfused=False,
+        full_norm=False,
     ) -> None:
         super().__init__()
 
@@ -657,6 +666,7 @@ class CPUBoneBackbone(nn.Module):
                 grouping=grouping,
                 norm=norm,
                 act_func=act_func,
+                full_norm=full_norm,
             )
             self.input_stem.append(ResidualBlock(block, IdentityLayer()))
 
@@ -679,6 +689,7 @@ class CPUBoneBackbone(nn.Module):
                     grouping=grouping,
                     norm=norm,
                     act_func=act_func,
+                    full_norm=full_norm,
                 )
                 stage.append(ResidualBlock(block, IdentityLayer() if stride == 1 else None))
                 in_channels = w
@@ -697,6 +708,7 @@ class CPUBoneBackbone(nn.Module):
                 grouping=grouping,
                 norm=norm,
                 act_func=act_func,
+                full_norm=full_norm,
             )
             stage.append(ResidualBlock(block, None))
             in_channels = w
@@ -716,6 +728,7 @@ class CPUBoneBackbone(nn.Module):
                         mlpexpans=4 if fastit else 2,
                         smallkernel=smallk_only_lasts,
                         lose_transpose=lose_transpose,
+                        full_norm=full_norm,
                     )
                 )
 
@@ -735,6 +748,7 @@ class CPUBoneBackbone(nn.Module):
         fusedmbconv: bool = False,
         grouping: int = 1,
         kernel_size: int = 3,
+        full_norm: bool = False,
     ) -> nn.Module:
         if fusedmbconv:
             block = FusedMBConv(
@@ -749,6 +763,7 @@ class CPUBoneBackbone(nn.Module):
                 act_func=(act_func, None),
             )
         else:
+            mbconv_norm = (norm, norm, norm) if full_norm else (None, None, norm)
             block = MBConv(
                 in_channels=in_channels,
                 out_channels=out_channels,
@@ -757,7 +772,7 @@ class CPUBoneBackbone(nn.Module):
                 kernel_size=kernel_size,
                 grouping=grouping,
                 use_bias=False,
-                norm=(None, None, norm),
+                norm=mbconv_norm,
                 act_func=(act_func, act_func, None),
             )
         return block
@@ -808,14 +823,10 @@ def cpubone_backbone_b1(**kwargs) -> CPUBoneBackbone:
             width_list =  [16, 32, 64, 128, 256]
             depth_list = [0,1,1,5,5]
         
-        if kwargs["name"] == "b15":
+        if kwargs["name"] in ("b2", "b15"):
             width_list =  [20, 40, 80, 160, 320]
             depth_list = [0,1,1,6,6]
-        
-        if kwargs["name"] == "b2":
-            width_list =  [24, 48, 96, 192, 384]
-            depth_list = [0,1,1,6,6]
-        
+
         if kwargs["name"] == "b25":
             width_list =  [24, 48, 96, 192, 384]
             depth_list = [0,2,3,6,6]
@@ -865,14 +876,14 @@ def cpubone_cls_b1(**kwargs) -> CPUBoneCls:
 
 
 # Model retrieve function
-def get_cpubone(config_path="configs/cls/imagenet/cpubone_b1.yaml", checkpoint_path=".exp/cls/imagenet/cpubone_b1/checkpoint/evalmodel.pt", pretrained=True):
+def get_cpubone(config_path="configs/cls/imagenet/cpubone_b1.yaml", checkpoint_path=".exp/cls/imagenet/cpubone_b1/checkpoint/evalmodel.pt", pretrained=True, use_ema=True):
 
-    # load config as dict 
+    # load config as dict
     config = setup_exp_config(config_path, recursive=True, opt_args=None)
-    
+
     # get classification model
     model = cpubone_cls_b1(**config["net_config"])
-    
+
     name = config["net_config"]["name"]
     print("Model:",name)
 
@@ -881,18 +892,18 @@ def get_cpubone(config_path="configs/cls/imagenet/cpubone_b1.yaml", checkpoint_p
             if checkpoint_path is None:
                 raise ValueError(f"Do not find the pretrained weight of {name}.")
             else:
-                weight = load_state_dict_from_file(checkpoint_path)
+                weight = load_state_dict_from_file(checkpoint_path, use_ema=use_ema)
                 weight = remap_legacy_state_dict(weight)
                 model.load_state_dict(weight)
     except Exception as e:
         print("Model weights could not be loaded!!!!!!!!!!!!!!!!!!!",e)
-    
+
     return model
 
 
 
-def get_model_by_name(name, pretrained=True):
-    return get_cpubone(config_path="configs/cls/imagenet/cpubone_%s.yaml" % name, checkpoint_path=".exp/cls/imagenet/cpubone_%s/checkpoint/evalmodel.pt" % name, pretrained=pretrained)
+def get_model_by_name(name, pretrained=True, use_ema=True):
+    return get_cpubone(config_path="configs/cls/imagenet/cpubone_%s.yaml" % name, checkpoint_path=".exp/cls/imagenet/cpubone_%s/checkpoint/evalmodel.pt" % name, pretrained=pretrained, use_ema=use_ema)
 
 
 
@@ -906,22 +917,28 @@ def get_cpubone_s0(pretrained=True):
     return get_model_by_name("s0", pretrained=pretrained)
 
 def get_cpubone_b0(pretrained=True):
-    return get_model_by_name("b0", pretrained=pretrained)
+    return get_model_by_name("b0", pretrained=pretrained, use_ema=False)
 
 def get_cpubone_b1(pretrained=True):
-    return get_model_by_name("b1", pretrained=pretrained)
-
-def get_cpubone_b15(pretrained=True):
-    return get_model_by_name("b15", pretrained=pretrained)
+    return get_model_by_name("b1", pretrained=pretrained, use_ema=False)
 
 def get_cpubone_b2(pretrained=True):
-    return get_model_by_name("b2", pretrained=pretrained)
+    return get_model_by_name("b2", pretrained=pretrained, use_ema=False)
+
+def get_cpubone_b15(pretrained=True):
+    return get_cpubone_b2(pretrained=pretrained)
 
 def get_cpubone_b25(pretrained=True):
     return get_model_by_name("b25", pretrained=pretrained)
 
 def get_cpubone_b3(pretrained=True):
     return get_model_by_name("b3", pretrained=pretrained)
-    
 
+def get_cpubone_b0_bftraining(pretrained=True):
+    return get_model_by_name("b0_bftraining", pretrained=pretrained)
 
+def get_cpubone_b1_bftraining(pretrained=True):
+    return get_model_by_name("b1_bftraining", pretrained=pretrained)
+
+def get_cpubone_b2_bftraining(pretrained=True):
+    return get_model_by_name("b2_bftraining", pretrained=pretrained)

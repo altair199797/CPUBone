@@ -8,6 +8,11 @@ Authors:  [Moritz Nottebaum](https://scholar.google.de/citations?user=y7paI7EAAA
 
 **Model checkpoints are available now!!** [here](https://www.dropbox.com/scl/fo/42fb1n952cgrlrb0xokio/ANrEBwPz3R_9KIPhxH_PLzQ?rlkey=r3g2oa6sklx4n7kwh8jiomtqr&st=d6aojlxv&dl=0) (see Quick Start for more info). 
 
+**Models B0,B1,B2 were retrained**: making them bf16/fp16 robust, and yielding improved accuracy. It is recommended to use the updated ones.
+(*architecturally we added batchnorms to the mbconv block*)
+
+**CPUBone models are soon in [TIMM library](https://github.com/huggingface/pytorch-image-models).**
+
 ---
 
 ## Overview
@@ -46,6 +51,18 @@ Latency measured at batch size 1. RPi 5 and Xeon numbers use ONNX Runtime; Pixel
 | CPUBone-T0 | 7.54 | 269 | 74.85 | 12.47 |
 | CPUBone-S0 | 8.73 | 359 | 75.89 | 15.53 |
 
+### bf16/fp16 Robust Checkpoints
+
+CPUBone-B0/B1/B2 were not robust to bf16 and fp16 inference — see [`bf16_fp16_accuracies.txt`](bf16_fp16_accuracies.txt) for full accuracy numbers across all precisions. We recommend to use the cpubone_{b0|b1|b2}_bftraining version, where we also added batchnorm to the MBConv block, leading to higher stability and improved accuracies. The additional batchnorms do not change latency, as the batchnorm is fused into the convolution in execution frameworks like ONNXRuntime.
+
+
+| Model | Params (M) | Top-1 fp32 (%) | Top-1 bf16 (%) | Top-1 fp16 (%) |
+|-------|-----------|----------------|----------------|----------------|
+| CPUBone-B0-bftraining | 10.4 | 77.79 | 77.72 | 77.78 |
+| CPUBone-B1-bftraining | 12.4 | 78.95 | 78.90 | 78.91 |
+| CPUBone-B2-bftraining | 23.9 | 80.78 | 80.72 | 80.76 |
+
+Full Top-1 / Top-5 results for all models and precisions are in [`bf16_fp16_accuracies.txt`](bf16_fp16_accuracies.txt).
 
 ### Downstream Tasks
 
@@ -88,7 +105,7 @@ out = model(x)  # (1, 1000)
 print(out.shape)
 ```
 
-Available convenience functions: `get_cpubone_b0`, `get_cpubone_b1`, `get_cpubone_b15`, `get_cpubone_b2`, `get_cpubone_b3`.
+Available convenience functions: `get_cpubone_b0`, `get_cpubone_b1`, `get_cpubone_b2`, `get_cpubone_b3`.
 
 Pretrained weights are expected at `.exp/cls/imagenet/cpubone_<name>/checkpoint/evalmodel.pt`. You can simply download  [checkpoint folder](https://www.dropbox.com/scl/fo/42fb1n952cgrlrb0xokio/ANrEBwPz3R_9KIPhxH_PLzQ?rlkey=r3g2oa6sklx4n7kwh8jiomtqr&st=d6aojlxv&dl=0) and put it into this project directory (might be neccessary to append a period (".") at the beginning to the folder after download). It contains all the models and ablations.
 Both the config path and checkpoint path can be passed explicitly:
