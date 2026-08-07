@@ -51,7 +51,7 @@ Latency measured at batch size 1. RPi 5 and Xeon numbers use ONNX Runtime; Pixel
 | CPUBone-T0 | 7.54 | 269 | 74.85 | 12.47 |
 | CPUBone-S0 | 8.73 | 359 | 75.89 | 15.53 |
 
-### bf16/fp16 Robust Checkpoints
+### BF16/FP16 Robust 
 
 In contrast to the other model variants, CPUBone-B0/B1/B2 were not robust to bf16 and fp16 inference — see [`bf16_fp16_accuracies.txt`](bf16_fp16_accuracies.txt) for full accuracy numbers across all precisions. We recommend to use the cpubone_{b0|b1|b2}_bftraining version, where we also added batchnorm to the MBConv block, leading to higher stability and improved accuracies. The additional batchnorms do not change latency, as the batchnorm is fused into the convolution in execution frameworks like ONNXRuntime.
 
